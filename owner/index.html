@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Revel owner">
+<title>Revel Kitchen owner tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181a);--ink:light-dark(#231f20,#f2f0ea);--sub:light-dark(#5a5a5a,#b9b6ae);--line:light-dark(#dcdcdc,#383b3e);--bad:light-dark(#b3123f,#ff7ba4);
+ --blue:#53bdd7;--lime:#c1c836;--pink:#c80f61;--org:#f4943e;--red:#c8102e;--dark:#231f20;--cream:#f3e3c3;--gold:#f2b632}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:850;font-stretch:112%;line-height:1.05;letter-spacing:-.015em}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.txt{border:0;background:none;padding:10px 0;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* PIN screen: the register keypad, half Revel, half Motor Town */
+#lock{min-height:100svh;display:grid;grid-template-rows:auto 1fr}
+.brands{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(120px,22svh,220px);padding-top:env(safe-area-inset-top,0px)}
+.brands>div{display:grid;place-items:center;padding:18px}
+.brands .r{background:var(--blue)}.brands .r img{width:min(210px,82%);height:auto;display:block}
+.brands .m{background:var(--red);color:#fff}
+.mt{font-weight:900;font-stretch:118%;font-size:clamp(22px,5vw,40px);line-height:.95;letter-spacing:-.02em;text-align:center}
+.pad{width:min(360px,100%);margin:0 auto;padding:26px 20px 32px;text-align:center}
+.pad h1{font-size:30px}.pad p{margin:6px 0 0;color:var(--sub)}
+#dots{display:flex;justify-content:center;align-items:center;gap:12px;height:54px}
+#dots i{width:15px;height:15px;border:2px solid var(--ink);border-radius:50%}#dots i.on{background:var(--ink)}
+#msg{min-height:24px;margin:0 0 8px;font-weight:650;color:var(--bad)}#msg.busy{color:var(--sub)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button{height:62px;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:26px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.keys button:active{background:var(--blue);color:var(--dark)}
+.keys .go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:18px}
+.keys .del{font-size:16px}
+.keys button:disabled{opacity:.45}
+@media(min-width:820px){#lock{grid-template:1fr/1.15fr 1fr}.brands{grid-template:1fr 1fr/1fr;min-height:100svh}.brands .r img{width:min(360px,66%)}.mt{font-size:clamp(40px,4.6vw,64px)}.pad{align-self:center}}
+
+.brands.one{grid-template:1fr/1fr!important}
+/* Hub */
+.bar{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;padding-block:calc(12px + env(safe-area-inset-top,0px)) 4px}
+.bar .sp{flex:1}
+.hello{padding-block:14px 22px}.hello h1{font-size:clamp(34px,7vw,62px)}.hello p{margin:8px 0 0;color:var(--sub);max-width:60ch}
+.store{margin-bottom:44px}
+.sh{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-bottom:12px}
+.sh h2{font-size:clamp(25px,4.4vw,36px)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 14px;min-height:44px;font-weight:650;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{margin:-4px 0 12px;color:var(--sub)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.t{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:158px;padding:15px;color:var(--fg);background:var(--c);text-decoration:none}
+.t svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.t b{display:block;font-size:19px;font-weight:800;font-stretch:104%;line-height:1.1}
+.t span{display:block;font-size:14.5px;line-height:1.3;margin-top:4px}
+.t.big b{font-size:clamp(21px,3.4vw,32px)}.t.big svg{width:clamp(60px,9vw,92px);height:auto}
+.t:hover b{text-decoration:underline;text-underline-offset:4px}
+.t:focus-visible{z-index:1}
+@media(min-width:820px){.tiles{grid-template-columns:repeat(12,1fr)}.t{grid-column:span 3;min-height:180px;padding:18px}.t.big{grid-column:span 6;min-height:220px}.t.w6{grid-column:span 6}}
+
+.own{border-top:3px solid var(--ink);padding-top:26px;margin-bottom:60px}
+.own>h2{font-size:clamp(25px,4.4vw,36px)}
+.mapl{display:block;margin-top:16px;padding:20px 18px;background:var(--gold);color:#231f20;text-decoration:none}.mapl.two{margin-top:6px;background:var(--lime)}.mapl.three{margin-top:6px;background:var(--blue)}.mapl b{display:block;font-size:clamp(21px,3.4vw,30px);font-weight:850;font-stretch:108%;line-height:1.1}.mapl span{display:block;margin-top:4px}.mapl:hover b{text-decoration:underline;text-underline-offset:4px}
+.cols{columns:330px;column-gap:44px;margin-top:20px}
+.grp{break-inside:avoid;margin-bottom:28px}.grp h3{font-size:19px;padding-bottom:9px}
+.grp a{display:block;padding:11px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.grp a b{font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.grp a span{display:block;font-size:14.5px;color:var(--sub)}
+.grp a:hover b{text-decoration-thickness:3px}
+</style></head><body>
+<main id="lock">
+  <div class="brands one"><div class="r"><img src="../logo.png" alt="Revel Kitchen" width="981" height="327"></div></div>
+  <form class="pad" id="pf" autocomplete="off">
+    <h1 id="lh"></h1><p id="lp"></p>
+    <div id="dots" role="img"></div><p id="msg" role="status"></p>
+    <div class="keys" id="keys"></div>
+    <button class="txt" type="button" data-lang></button>
+  </form>
+</main>
+<div id="hub" hidden>
+  <header class="wrap"><div class="bar"><span class="sp"></span><button class="txt" type="button" data-lang></button><button class="txt" type="button" id="out"></button></div>
+  <div class="hello"><h1 id="hi"></h1><p id="hp"></p></div></header>
+  <main class="wrap" id="body"></main>
+</div>
+<script>
+const ENC={"iter": 1000000, "salt": "WBo8q2rYSiJRFzjQiT4flg==", "k": [{"iv": "xLAdqtg4K2nLYG7Z", "ct": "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"}, {"iv": "FZFIvhBgSYD0zC15", "ct": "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"}]};
+const $=i=>document.getElementById(i);
+const wrapS=s=>({get(k){try{return s().getItem(k)}catch(e){return null}},set(k,v){try{s().setItem(k,v)}catch(e){}},del(k){try{s().removeItem(k)}catch(e){}}});
+const ls=wrapS(()=>localStorage),ss=wrapS(()=>sessionStorage);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang=ls.get("hub:lang")==="es"?"es":"en",D=null,rk="brentwood",pin="",busy=false;
+const T={
+en:{lh:"Enter your PIN",lp:"Owner tools. Use your owner PIN.",go:"Open",del:"Delete",bad:"That PIN didn’t work. Try again.",busy:"Checking…",old:"This browser is too old to open the tools. Update it or use Chrome.",other:"Español",out:"Lock",hi:"What do you need?",hiO:"Hi, {n}",hp:"You’re signed in for {s}. Its tools open without asking for the PIN again.",hpO:"The Revel Kitchen pages and sheets only you two use.",ask:"Some of these ask for that store’s PIN when you open them.",own:"Owners only",pick:"Revel store",map:"Company map",mapd:"Who we are, every AI desk, and how the work moves between them",cst:"Menu costing",cstd:"Food cost for every item, and what a price change does to it",cus:"Customer tools",cusd:"Buffet builder, team orders, macros and nutrition. Public, no PIN",ow:"Owner tools",owd:"Costing, company map, order guides and money",tm:"Team tools",tmd:"Everything staff use, signed in for you",oth:"Go to Motor Town owner tools"},
+es:{lh:"Escribe tu PIN",lp:"Herramientas de dueños. Usa tu PIN de dueño.",go:"Abrir",del:"Borrar",bad:"Ese PIN no funcionó. Intenta otra vez.",busy:"Revisando…",old:"Este navegador es muy viejo para abrir las herramientas. Actualízalo o usa Chrome.",other:"English",out:"Bloquear",hi:"¿Qué necesitas?",hiO:"Hola, {n}",hp:"Entraste con {s}. Sus herramientas se abren sin pedir el PIN otra vez.",hpO:"Las páginas y hojas de Revel Kitchen que solo usan ustedes dos.",ask:"Algunas piden el PIN de esa tienda al abrirlas.",own:"Solo dueños",pick:"Tienda Revel",map:"Mapa de la empresa",mapd:"Quiénes somos, cada asistente de IA y cómo pasa el trabajo entre ellos (en inglés)",cst:"Costos del menú",cstd:"Costo de comida de cada platillo y el efecto de un cambio de precio (en inglés)",cus:"Herramientas para clientes",cusd:"Pública, sin PIN",ow:"Herramientas de dueños",owd:"Costos, mapa de la empresa, pedidos y dinero",tm:"Herramientas del equipo",tmd:"Todo lo que usa el personal",oth:"Ir a las herramientas de dueños de Motor Town"}};
+const t=k=>T[lang][k];
+const I={
+sun:'<path d="M8 46h48M18 46a14 14 0 0 1 28 0M32 24v-8M14 31l-6-5M50 31l6-5"/>',
+moon:'<path d="M46 39A20 20 0 1 1 27 13a16 16 0 0 0 19 26zM44 14v8M40 18h8"/>',
+box:'<path d="M8 22 32 10l24 12v24L32 58 8 46zM8 22l24 12 24-12M32 34v24M20 16l24 12"/>',
+book:'<path d="M32 16c-6-5-14-6-22-6v40c8 0 16 1 22 6 6-5 14-6 22-6V10c-8 0-16 1-22 6zM32 16v40M17 21h8M17 30h8M39 21h8M39 30h8"/>',
+can:'<path d="M20 16h24v36l-4 5H24l-4-5zM20 16l4-7h16l4 7M20 27h24M20 44h24"/>',
+truck:'<path d="M6 16h32v30H6zM38 26h11l9 10v10H38zM14 51a5 5 0 1 0 10 0a5 5 0 1 0-10 0M42 51a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/>',
+tray:'<path d="M6 44h52l-5 8H11zM12 44a20 20 0 0 1 40 0M32 24v-6M27 18h10"/>',
+leaf:'<path d="M12 52C8 26 24 12 54 10c0 30-14 44-36 38M12 54c6-16 16-24 28-30"/>',
+calc:'<path d="M14 8h36v48H14zM22 16h20v9H22zM23 35h2M31 35h2M39 35h2M23 45h2M31 45h2M39 45h2"/>',
+team:'<path d="M24 20a8 8 0 1 0 .1 0M8 54c0-11 7-17 16-17s16 6 16 17M43 16a7 7 0 1 1-2 14M46 38c6 1 10 7 10 16"/>'};
+const B="/",BR="rk",MODE="owner";
+const L=(en,es)=>({en,es});
+const ST={brentwood:"Brentwood",maplewood:"Maplewood",kirkwood:"Kirkwood",motortown:"Motor Town"};
+const TOOLS={
+rk:[["big","blue","sun",L("Opening checklist","Lista de apertura"),L("Do it before the doors open","Hazla antes de abrir"),s=>"revel-recipes/checklists/?list=open"+(s?"&s="+s:"")],
+ ["big","dark","moon",L("Closing checklist","Lista de cierre"),L("Finish it before you clock out","Termínala antes de marcar salida"),s=>"revel-recipes/checklists/?list=close"+(s?"&s="+s:"")],
+ ["w6","lime","box",L("Inventory","Inventario"),L("Count, order, check in deliveries","Cuenta, pide y recibe entregas"),"revel-inventory/"],
+ ["w6","pink","book",L("Recipes","Recetas"),L("Scale any batch, step by step","Ajusta cualquier cantidad, paso a paso"),"revel-recipes/"]],
+mt:[["big","gold","sun",L("Opening checklist","Lista de apertura"),L("Do it before the doors open","Hazla antes de abrir"),"motor-town-recipes/checklists/?list=open&s=motortown"],
+ ["big","dark","moon",L("Closing checklist","Lista de cierre"),L("Finish it before you clock out","Termínala antes de marcar salida"),"motor-town-recipes/checklists/?list=close&s=motortown"],
+ ["w6","red","box",L("Inventory","Inventario"),L("Count, order, check in deliveries","Cuenta, pide y recibe entregas"),"motor-town-inventory/"],
+ ["w6","cream","book",L("Recipes","Recetas"),L("Scale any batch, step by step","Ajusta cualquier cantidad, paso a paso"),"motor-town-recipes/"],
+ ["w6","red","can",L("Drink count","Conteo de bebidas"),L("Every Tuesday, in English","Cada martes, en inglés"),"motor-town-drink-count/"],
+ ["w6","cream","truck",L("Receive drinks","Recibir bebidas"),L("Check in a drink delivery","Registra una entrega de bebidas"),"motor-town-drink-count/#receive"]]};
+const DARKBG=["pink","red","dark"];
+
+/* The tools live on the same site, so the PIN saved here signs them in too. */
+const PK={rk:["inv:pin:rk","rkrec_pin","rkchk_pin"],mt:["inv:pin:mt","mtrec_pin","mtchk_pin"]};
+const DK="mt-drink-count-v2-pin";
+function signIn(c,p){for(const k of PK[c])ls.set(k,p);if(c==="mt"&&DK)ls.set(DK,JSON.stringify(p))}
+function signOutTools(){for(const c in PK)for(const k of PK[c])ls.del(k);if(DK)ls.del(DK)}
+function setLang(l){lang=l;ls.set("hub:lang",l);for(const k of ["inv:lang","rkrec_lang","mtrec_lang","rkchk_lang","mtchk_lang"])ls.set(k,l);draw()}
+
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function open(p){
+  const S=crypto.subtle,base=await S.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);
+  const k=await S.deriveKey({name:"PBKDF2",salt:b64(ENC.salt),iterations:ENC.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  for(const w of ENC.k){try{return JSON.parse(new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:b64(w.iv)},k,b64(w.ct))))}catch(e){}}
+  return null}
+async function unlock(p){
+  if(busy||!p)return;busy=true;msg("busy");lockKeys();
+  let d=null,old=false;try{d=await open(p)}catch(e){old=true}
+  busy=false;pin="";
+  if(!d){ls.del("hub:pin");ss.del("hub:pin");msg(old?"old":"bad");dots();lockKeys();return}
+  D=d;msg("");
+  if(d.owner){ss.set("hub:pin",p);const s=ls.get("hub:rk");if(ST[s]&&s!=="motortown")rk=s;signIn(BR,BR==="mt"?d.pins.motortown:d.pins[rk])}
+  else{ls.set("hub:pin",p);if(BR==="rk")rk=d.store;signIn(BR,p)}
+  dots();lockKeys();draw();scrollTo(0,0)}
+function msg(k){$("msg").dataset.k=k;$("msg").textContent=k?t(k):"";$("msg").className=k==="busy"?"busy":""}
+function dots(){const n=Math.max(4,pin.length);$("dots").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pin.length?"on":""}"></i>`).join("");$("dots").setAttribute("aria-label",pin.length+" / "+n)}
+function lockKeys(){for(const b of $("keys").children)b.disabled=busy}
+function key(k){if(busy)return;if(k==="del")pin=pin.slice(0,-1);else if(pin.length<8)pin+=k;msg("");dots()}
+function draw(){
+  document.documentElement.lang=lang;$("lh").textContent=t("lh");$("lp").textContent=t("lp");
+  for(const b of document.querySelectorAll("[data-lang]")){b.textContent=t("other");b.lang=lang==="en"?"es":"en"}
+  $("keys").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")+`<button type="button" class="del" data-n="del">${t("del")}</button><button type="button" data-n="0">0</button><button class="go">${t("go")}</button>`;
+  if($("msg").dataset.k)msg($("msg").dataset.k);dots();lockKeys();
+  $("lock").hidden=!!D;$("hub").hidden=!D;if(!D)return;
+  $("out").textContent=t("out");
+  $("hi").textContent=D.owner?t("hiO").replace("{n}",D.owner):t("hi");
+  $("hp").textContent=D.owner?t("hpO"):t("hp").replace("{s}",ST[D.store]);
+  const mine=MODE==="team"?[BR]:[];let h="";
+  for(const c of mine){
+    const own=D.owner||(D.store==="motortown")===(c==="mt");
+    h+=`<section class="store"><div class="sh"><h2>${c==="rk"?"Revel Kitchen":"Motor Town Pizza"}</h2>`;
+    if(D.owner&&c==="rk")h+=`<div class="seg" role="group" aria-label="${t("pick")}">`+["brentwood","maplewood","kirkwood"].map(s=>`<button type="button" data-rk="${s}" aria-pressed="${s===rk}">${ST[s]}</button>`).join("")+`</div>`;
+    h+=`</div>`+(own?"":`<p class="note">${t("ask")}</p>`)+`<div class="tiles">`;
+    for(const [cls,col,ic,n,d,u] of TOOLS[c])h+=`<a class="t ${cls}" style="--c:var(--${col});--fg:${DARKBG.includes(col)?"#fff":"#231f20"}" href="${B}${typeof u==="function"?esc(u(own?rk:"")):esc(u)}"><svg viewBox="0 0 64 64" aria-hidden="true">${I[ic]}</svg><div><b>${esc(n[lang])}</b><span>${esc(d[lang])}</span></div></a>`;
+    h+=`</div></section>`}
+  h+=`<section class="own"><a class="mapl two" href="costing/"><b>${t("cst")}</b><span>${t("cstd")}</span></a><a class="mapl " href="map/"><b>${t("map")}</b><span>${t("mapd")}</span></a><a class="mapl three" href="../team/"><b>${t("tm")}</b><span>${t("tmd")}</span></a><a class="mapl three" href="../customer/"><b>${t("cus")}</b><span>${t("cusd")}</span></a><div class="cols">`+D.groups.map(g=>`<div class="grp"><h3>${esc(g[0][lang])}</h3>`+g[1].map(a=>`<a href="${esc(a[2])}" target="_blank" rel="noopener noreferrer"><b>${esc(a[0])}</b><span>${esc(a[1][lang])}</span></a>`).join("")+`</div>`).join("")+`</div><p><a style="color:inherit;font-weight:700" href="https://siguy37.github.io/motor-town-tools/owner/">${t("oth")}</a></p></section>`;
+  $("body").innerHTML=h}
+$("keys").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b)key(b.dataset.n)});
+$("pf").addEventListener("submit",e=>{e.preventDefault();unlock(pin)});
+addEventListener("keydown",e=>{if(D||e.metaKey||e.ctrlKey||e.altKey)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("del");else if(e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();unlock(pin)}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setLang(lang==="en"?"es":"en");const r=e.target.closest("[data-rk]");if(r){rk=r.dataset.rk;ls.set("hub:rk",rk);signIn("rk",D.pins[rk]);draw();document.querySelector(`[data-rk=${rk}]`).focus()}});
+$("out").addEventListener("click",()=>{D=null;ls.del("hub:pin");ss.del("hub:pin");signOutTools();draw();scrollTo(0,0)});
+draw();
+const saved=ss.get("hub:pin")||ls.get("hub:pin");if(saved)unlock(saved);
+</script></body></html>

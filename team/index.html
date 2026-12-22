@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Revel team">
+<title>Revel Kitchen team tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181a);--ink:light-dark(#231f20,#f2f0ea);--sub:light-dark(#5a5a5a,#b9b6ae);--line:light-dark(#dcdcdc,#383b3e);--bad:light-dark(#b3123f,#ff7ba4);
+ --blue:#53bdd7;--lime:#c1c836;--pink:#c80f61;--org:#f4943e;--red:#c8102e;--dark:#231f20;--cream:#f3e3c3;--gold:#f2b632}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:850;font-stretch:112%;line-height:1.05;letter-spacing:-.015em}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.txt{border:0;background:none;padding:10px 0;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* PIN screen: the register keypad, half Revel, half Motor Town */
+#lock{min-height:100svh;display:grid;grid-template-rows:auto 1fr}
+.brands{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(120px,22svh,220px);padding-top:env(safe-area-inset-top,0px)}
+.brands>div{display:grid;place-items:center;padding:18px}
+.brands .r{background:var(--blue)}.brands .r img{width:min(210px,82%);height:auto;display:block}
+.brands .m{background:var(--red);color:#fff}
+.mt{font-weight:900;font-stretch:118%;font-size:clamp(22px,5vw,40px);line-height:.95;letter-spacing:-.02em;text-align:center}
+.pad{width:min(360px,100%);margin:0 auto;padding:26px 20px 32px;text-align:center}
+.pad h1{font-size:30px}.pad p{margin:6px 0 0;color:var(--sub)}
+#dots{display:flex;justify-content:center;align-items:center;gap:12px;height:54px}
+#dots i{width:15px;height:15px;border:2px solid var(--ink);border-radius:50%}#dots i.on{background:var(--ink)}
+#msg{min-height:24px;margin:0 0 8px;font-weight:650;color:var(--bad)}#msg.busy{color:var(--sub)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button{height:62px;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:26px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.keys button:active{background:var(--blue);color:var(--dark)}
+.keys .go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:18px}
+.keys .del{font-size:16px}
+.keys button:disabled{opacity:.45}
+@media(min-width:820px){#lock{grid-template:1fr/1.15fr 1fr}.brands{grid-template:1fr 1fr/1fr;min-height:100svh}.brands .r img{width:min(360px,66%)}.mt{font-size:clamp(40px,4.6vw,64px)}.pad{align-self:center}}
+
+.brands.one{grid-template:1fr/1fr!important}
+/* Hub */
+.bar{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;padding-block:calc(12px + env(safe-area-inset-top,0px)) 4px}
+.bar .sp{flex:1}
+.hello{padding-block:14px 22px}.hello h1{font-size:clamp(34px,7vw,62px)}.hello p{margin:8px 0 0;color:var(--sub);max-width:60ch}
+.store{margin-bottom:44px}
+.sh{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-bottom:12px}
+.sh h2{font-size:clamp(25px,4.4vw,36px)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 14px;min-height:44px;font-weight:650;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{margin:-4px 0 12px;color:var(--sub)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.t{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:158px;padding:15px;color:var(--fg);background:var(--c);text-decoration:none}
+.t svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.t b{display:block;font-size:19px;font-weight:800;font-stretch:104%;line-height:1.1}
+.t span{display:block;font-size:14.5px;line-height:1.3;margin-top:4px}
+.t.big b{font-size:clamp(21px,3.4vw,32px)}.t.big svg{width:clamp(60px,9vw,92px);height:auto}
+.t:hover b{text-decoration:underline;text-underline-offset:4px}
+.t:focus-visible{z-index:1}
+@media(min-width:820px){.tiles{grid-template-columns:repeat(12,1fr)}.t{grid-column:span 3;min-height:180px;padding:18px}.t.big{grid-column:span 6;min-height:220px}.t.w6{grid-column:span 6}}
+
+.own{border-top:3px solid var(--ink);padding-top:26px;margin-bottom:60px}
+.own>h2{font-size:clamp(25px,4.4vw,36px)}
+.mapl{display:block;margin-top:16px;padding:20px 18px;background:var(--gold);color:#231f20;text-decoration:none}.mapl.two{margin-top:6px;background:var(--lime)}.mapl.three{margin-top:6px;background:var(--blue)}.mapl b{display:block;font-size:clamp(21px,3.4vw,30px);font-weight:850;font-stretch:108%;line-height:1.1}.mapl span{display:block;margin-top:4px}.mapl:hover b{text-decoration:underline;text-underline-offset:4px}
+.cols{columns:330px;column-gap:44px;margin-top:20px}
+.grp{break-inside:avoid;margin-bottom:28px}.grp h3{font-size:19px;padding-bottom:9px}
+.grp a{display:block;padding:11px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.grp a b{font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.grp a span{display:block;font-size:14.5px;color:var(--sub)}
+.grp a:hover b{text-decoration-thickness:3px}
+</style></head><body>
+<main id="lock">
+  <div class="brands one"><div class="r"><img src="../logo.png" alt="Revel Kitchen" width="981" height="327"></div></div>
+  <form class="pad" id="pf" autocomplete="off">
+    <h1 id="lh"></h1><p id="lp"></p>
+    <div id="dots" role="img"></div><p id="msg" role="status"></p>
+    <div class="keys" id="keys"></div>
+    <button class="txt" type="button" data-lang></button>
+  </form>
+</main>
+<div id="hub" hidden>
+  <header class="wrap"><div class="bar"><span class="sp"></span><button class="txt" type="button" data-lang></button><button class="txt" type="button" id="out"></button></div>
+  <div class="hello"><h1 id="hi"></h1><p id="hp"></p></div></header>
+  <main class="wrap" id="body"></main>
+</div>
+<script>
+const ENC={"iter": 1000000, "salt": "QNUzAe3ifjZUBwk2VYvgIg==", "k": [{"iv": "zCrVq+ONgmlE4nbF", "ct": "Fc6vEzimc9SygJ2cUrhc45rGEz1rEL8jywM//1mXlypXodWjAw=="}, {"iv": "2u4ZkF1SRiFGnSLW", "ct": "vfmXAMeT+mdGUs0MqbTapkNEmKRjTsv0Lp0van8pJiKOQ7v5LQ=="}, {"iv": "X3ctMQxS6ZKAg0pu", "ct": "53etjBkH2RTILIa4WwbNAt0gDzUrDfbZ+h16Cv0Y/gDRQ/nk"}, {"iv": "ulQIsc5QyJCz1qK9", "ct": "hm/WE782LubISVoqteRFzy47qql9iOtXw8+00b5n596GMwQ22BlRc4AwhvzIHSZAFJqN2xZyO2+VYVqC/Xi0ImotDJ06cZWqZ4zwE5QbCICF5ckBEA53WBWo2IHiHgfX8czYXuVUDyQ2jKjKmHCD"}, {"iv": "6EU7tjgrYzeOQuBy", "ct": "nv6aoasuD4LB5p1IFaqwuQr88j6wONzTwxHJFgdpGbF2XRyB6NHBC1OVXvBcAmqZpiuJzBdaFstZZjWBFmSeHI5kQSUUpsFUXTL5VcMOemPm71f2oLhxGWiEDc9zAQmtnU+dMsGvP6mDC05kW8kxTcbZ"}]};
+const $=i=>document.getElementById(i);
+const wrapS=s=>({get(k){try{return s().getItem(k)}catch(e){return null}},set(k,v){try{s().setItem(k,v)}catch(e){}},del(k){try{s().removeItem(k)}catch(e){}}});
+const ls=wrapS(()=>localStorage),ss=wrapS(()=>sessionStorage);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang=ls.get("hub:lang")==="es"?"es":"en",D=null,rk="brentwood",pin="",busy=false;
+const T={
+en:{lh:"Enter your PIN",lp:"Use your store PIN.",go:"Open",del:"Delete",bad:"That PIN didn’t work. Try again.",busy:"Checking…",old:"This browser is too old to open the tools. Update it or use Chrome.",other:"Español",out:"Lock",hi:"What do you need?",hiO:"Hi, {n}",hp:"You’re signed in for {s}. Its tools open without asking for the PIN again.",hpO:"Pick a store first and its tools open signed in there.",ask:"Some of these ask for that store’s PIN when you open them.",own:"Owners only",pick:"Revel store",map:"Company map",mapd:"Who we are, every AI desk, and how the work moves between them",cst:"Menu costing",cstd:"Food cost for every item, and what a price change does to it",cus:"Customer tools",cusd:"Buffet builder, team orders, macros and nutrition. Public, no PIN",ow:"Owner tools",owd:"Costing, company map, order guides and money",tm:"Team tools",tmd:"Everything staff use, signed in for you",oth:"Go to Motor Town owner tools"},
+es:{lh:"Escribe tu PIN",lp:"Usa el PIN de tu tienda.",go:"Abrir",del:"Borrar",bad:"Ese PIN no funcionó. Intenta otra vez.",busy:"Revisando…",old:"Este navegador es muy viejo para abrir las herramientas. Actualízalo o usa Chrome.",other:"English",out:"Bloquear",hi:"¿Qué necesitas?",hiO:"Hola, {n}",hp:"Entraste con {s}. Sus herramientas se abren sin pedir el PIN otra vez.",hpO:"Elige primero una tienda y sus herramientas se abren con ella.",ask:"Algunas piden el PIN de esa tienda al abrirlas.",own:"Solo dueños",pick:"Tienda Revel",map:"Mapa de la empresa",mapd:"Quiénes somos, cada asistente de IA y cómo pasa el trabajo entre ellos (en inglés)",cst:"Costos del menú",cstd:"Costo de comida de cada platillo y el efecto de un cambio de precio (en inglés)",cus:"Herramientas para clientes",cusd:"Pública, sin PIN",ow:"Herramientas de dueños",owd:"Costos, mapa de la empresa, pedidos y dinero",tm:"Herramientas del equipo",tmd:"Todo lo que usa el personal",oth:"Ir a las herramientas de dueños de Motor Town"}};
+const t=k=>T[lang][k];
+const I={
+sun:'<path d="M8 46h48M18 46a14 14 0 0 1 28 0M32 24v-8M14 31l-6-5M50 31l6-5"/>',
+moon:'<path d="M46 39A20 20 0 1 1 27 13a16 16 0 0 0 19 26zM44 14v8M40 18h8"/>',
+box:'<path d="M8 22 32 10l24 12v24L32 58 8 46zM8 22l24 12 24-12M32 34v24M20 16l24 12"/>',
+book:'<path d="M32 16c-6-5-14-6-22-6v40c8 0 16 1 22 6 6-5 14-6 22-6V10c-8 0-16 1-22 6zM32 16v40M17 21h8M17 30h8M39 21h8M39 30h8"/>',
+can:'<path d="M20 16h24v36l-4 5H24l-4-5zM20 16l4-7h16l4 7M20 27h24M20 44h24"/>',
+truck:'<path d="M6 16h32v30H6zM38 26h11l9 10v10H38zM14 51a5 5 0 1 0 10 0a5 5 0 1 0-10 0M42 51a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/>',
+tray:'<path d="M6 44h52l-5 8H11zM12 44a20 20 0 0 1 40 0M32 24v-6M27 18h10"/>',
+leaf:'<path d="M12 52C8 26 24 12 54 10c0 30-14 44-36 38M12 54c6-16 16-24 28-30"/>',
+calc:'<path d="M14 8h36v48H14zM22 16h20v9H22zM23 35h2M31 35h2M39 35h2M23 45h2M31 45h2M39 45h2"/>',
+team:'<path d="M24 20a8 8 0 1 0 .1 0M8 54c0-11 7-17 16-17s16 6 16 17M43 16a7 7 0 1 1-2 14M46 38c6 1 10 7 10 16"/>'};
+const B="/",BR="rk",MODE="team";
+const L=(en,es)=>({en,es});
+const ST={brentwood:"Brentwood",maplewood:"Maplewood",kirkwood:"Kirkwood",motortown:"Motor Town"};
+const TOOLS={
+rk:[["big","blue","sun",L("Opening checklist","Lista de apertura"),L("Do it before the doors open","Hazla antes de abrir"),s=>"revel-recipes/checklists/?list=open"+(s?"&s="+s:"")],
+ ["big","dark","moon",L("Closing checklist","Lista de cierre"),L("Finish it before you clock out","Termínala antes de marcar salida"),s=>"revel-recipes/checklists/?list=close"+(s?"&s="+s:"")],
+ ["w6","lime","box",L("Inventory","Inventario"),L("Count, order, check in deliveries","Cuenta, pide y recibe entregas"),"revel-inventory/"],
+ ["w6","pink","book",L("Recipes","Recetas"),L("Scale any batch, step by step","Ajusta cualquier cantidad, paso a paso"),"revel-recipes/"]],
+mt:[["big","gold","sun",L("Opening checklist","Lista de apertura"),L("Do it before the doors open","Hazla antes de abrir"),"motor-town-recipes/checklists/?list=open&s=motortown"],
+ ["big","dark","moon",L("Closing checklist","Lista de cierre"),L("Finish it before you clock out","Termínala antes de marcar salida"),"motor-town-recipes/checklists/?list=close&s=motortown"],
+ ["w6","red","box",L("Inventory","Inventario"),L("Count, order, check in deliveries","Cuenta, pide y recibe entregas"),"motor-town-inventory/"],
+ ["w6","cream","book",L("Recipes","Recetas"),L("Scale any batch, step by step","Ajusta cualquier cantidad, paso a paso"),"motor-town-recipes/"],
+ ["w6","red","can",L("Drink count","Conteo de bebidas"),L("Every Tuesday, in English","Cada martes, en inglés"),"motor-town-drink-count/"],
+ ["w6","cream","truck",L("Receive drinks","Recibir bebidas"),L("Check in a drink delivery","Registra una entrega de bebidas"),"motor-town-drink-count/#receive"]]};
+const DARKBG=["pink","red","dark"];
+
+/* The tools live on the same site, so the PIN saved here signs them in too. */
+const PK={rk:["inv:pin:rk","rkrec_pin","rkchk_pin"],mt:["inv:pin:mt","mtrec_pin","mtchk_pin"]};
+const DK="mt-drink-count-v2-pin";
+function signIn(c,p){for(const k of PK[c])ls.set(k,p);if(c==="mt"&&DK)ls.set(DK,JSON.stringify(p))}
+function signOutTools(){for(const c in PK)for(const k of PK[c])ls.del(k);if(DK)ls.del(DK)}
+function setLang(l){lang=l;ls.set("hub:lang",l);for(const k of ["inv:lang","rkrec_lang","mtrec_lang","rkchk_lang","mtchk_lang"])ls.set(k,l);draw()}
+
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function open(p){
+  const S=crypto.subtle,base=await S.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);
+  const k=await S.deriveKey({name:"PBKDF2",salt:b64(ENC.salt),iterations:ENC.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  for(const w of ENC.k){try{return JSON.parse(new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:b64(w.iv)},k,b64(w.ct))))}catch(e){}}
+  return null}
+async function unlock(p){
+  if(busy||!p)return;busy=true;msg("busy");lockKeys();
+  let d=null,old=false;try{d=await open(p)}catch(e){old=true}
+  busy=false;pin="";
+  if(!d){ls.del("hub:pin");ss.del("hub:pin");msg(old?"old":"bad");dots();lockKeys();return}
+  D=d;msg("");
+  if(d.owner){ss.set("hub:pin",p);const s=ls.get("hub:rk");if(ST[s]&&s!=="motortown")rk=s;signIn(BR,BR==="mt"?d.pins.motortown:d.pins[rk])}
+  else{ls.set("hub:pin",p);if(BR==="rk")rk=d.store;signIn(BR,p)}
+  dots();lockKeys();draw();scrollTo(0,0)}
+function msg(k){$("msg").dataset.k=k;$("msg").textContent=k?t(k):"";$("msg").className=k==="busy"?"busy":""}
+function dots(){const n=Math.max(4,pin.length);$("dots").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pin.length?"on":""}"></i>`).join("");$("dots").setAttribute("aria-label",pin.length+" / "+n)}
+function lockKeys(){for(const b of $("keys").children)b.disabled=busy}
+function key(k){if(busy)return;if(k==="del")pin=pin.slice(0,-1);else if(pin.length<8)pin+=k;msg("");dots()}
+function draw(){
+  document.documentElement.lang=lang;$("lh").textContent=t("lh");$("lp").textContent=t("lp");
+  for(const b of document.querySelectorAll("[data-lang]")){b.textContent=t("other");b.lang=lang==="en"?"es":"en"}
+  $("keys").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")+`<button type="button" class="del" data-n="del">${t("del")}</button><button type="button" data-n="0">0</button><button class="go">${t("go")}</button>`;
+  if($("msg").dataset.k)msg($("msg").dataset.k);dots();lockKeys();
+  $("lock").hidden=!!D;$("hub").hidden=!D;if(!D)return;
+  $("out").textContent=t("out");
+  $("hi").textContent=D.owner?t("hiO").replace("{n}",D.owner):t("hi");
+  $("hp").textContent=D.owner?t("hpO"):t("hp").replace("{s}",ST[D.store]);
+  const mine=MODE==="team"?[BR]:[];let h="";
+  for(const c of mine){
+    const own=D.owner||(D.store==="motortown")===(c==="mt");
+    h+=`<section class="store"><div class="sh"><h2>${c==="rk"?"Revel Kitchen":"Motor Town Pizza"}</h2>`;
+    if(D.owner&&c==="rk")h+=`<div class="seg" role="group" aria-label="${t("pick")}">`+["brentwood","maplewood","kirkwood"].map(s=>`<button type="button" data-rk="${s}" aria-pressed="${s===rk}">${ST[s]}</button>`).join("")+`</div>`;
+    h+=`</div>`+(own?"":`<p class="note">${t("ask")}</p>`)+`<div class="tiles">`;
+    for(const [cls,col,ic,n,d,u] of TOOLS[c])h+=`<a class="t ${cls}" style="--c:var(--${col});--fg:${DARKBG.includes(col)?"#fff":"#231f20"}" href="${B}${typeof u==="function"?esc(u(own?rk:"")):esc(u)}"><svg viewBox="0 0 64 64" aria-hidden="true">${I[ic]}</svg><div><b>${esc(n[lang])}</b><span>${esc(d[lang])}</span></div></a>`;
+    h+=`</div></section>`}
+  if(D.owner)h+=`<section class="own"><a class="mapl " href="../owner/"><b>${t("ow")}</b><span>${t("owd")}</span></a><a class="mapl three" href="../customer/"><b>${t("cus")}</b><span>${t("cusd")}</span></a></section>`;
+  $("body").innerHTML=h}
+$("keys").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b)key(b.dataset.n)});
+$("pf").addEventListener("submit",e=>{e.preventDefault();unlock(pin)});
+addEventListener("keydown",e=>{if(D||e.metaKey||e.ctrlKey||e.altKey)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("del");else if(e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();unlock(pin)}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setLang(lang==="en"?"es":"en");const r=e.target.closest("[data-rk]");if(r){rk=r.dataset.rk;ls.set("hub:rk",rk);signIn("rk",D.pins[rk]);draw();document.querySelector(`[data-rk=${rk}]`).focus()}});
+$("out").addEventListener("click",()=>{D=null;ls.del("hub:pin");ss.del("hub:pin");signOutTools();draw();scrollTo(0,0)});
+draw();
+const saved=ss.get("hub:pin")||ls.get("hub:pin");if(saved)unlock(saved);
+</script></body></html>
