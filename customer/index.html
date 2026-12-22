@@ -26,7 +26,7 @@ h1,h2,h3,p{margin:0}.in{max-width:1180px;margin:0 auto;padding-inline:max(18px,e
 .go{display:inline-block;margin-top:16px;background:#231f20;color:#fff;font-weight:750;padding:12px 20px}
 .c:hover .go{background:#d1006f}
 .cat{background:#c1c836}.cat .pic{background:#fffdf4;padding:clamp(14px,3vw,30px)}.cat .pic img{object-fit:contain}
-.team{background:#d1006f;color:#fff}.team .pic,.mac .pic{aspect-ratio:3/2}.team .go{background:#fff;color:#231f20}.team:hover .go{background:#231f20;color:#fff}
+.team{background:#d1006f;color:#fff}.team .pic,.mac .pic,.ord .pic,.alg .pic{aspect-ratio:3/2}.rk .ord{background:#53bdd7}.rk .alg{background:#f4943e}.rk .alg:hover .go{background:#fff;color:#231f20}.team .go{background:#fff;color:#231f20}.team:hover .go{background:#231f20;color:#fff}
 .mac{background:#e4f4f8}
 .more{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:24px;font-weight:700}.more a{text-underline-offset:4px;text-decoration-thickness:2px;padding:9px 0}.more a:hover{text-decoration-thickness:4px}
 @media(min-width:800px){.g{grid-template-columns:1fr 1fr}.cat{grid-column:1/-1;flex-direction:row}.cat .pic{flex:1.35;display:grid;place-items:center}.cat .tx{align-self:center;padding:30px 34px}}
@@ -38,6 +38,7 @@ h1,h2,h3,p{margin:0}.in{max-width:1180px;margin:0 auto;padding-inline:max(18px,e
 .mt .c h3{font:400 clamp(23px,3.4vw,34px)/1.08 "Archivo Black",system-ui,sans-serif}.mt .c p{font-weight:600}.mt .go{background:#141414}.mt .c:hover .go{background:#fff;color:#141414}
 .mt :focus-visible{outline-color:#fff}
 @media(min-width:800px){.mt .c{flex-direction:row}.mt .c .pic{flex:1.5}.mt .c .tx{align-self:center;padding:30px 34px}}
+.mt .two{display:grid;gap:12px;margin-top:12px}.mt .two .c{margin:0;flex-direction:column;color:#141414}.mt .two .ord{background:#fffdf4}.mt .two .alg{background:#f2b632}.mt .two .pic{padding:0;flex:none;display:block}.mt .two .pic img{height:100%;object-fit:cover}.mt .two .tx{align-self:stretch;padding:20px 20px 24px}.mt .two .go{color:#fff}.mt .two .c:hover .go{background:#e01f26;color:#fff}@media(min-width:800px){.mt .two{grid-template-columns:1fr 1fr}}
 footer{padding-block:26px 40px;font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -48,6 +49,8 @@ footer{padding-block:26px 40px;font-size:15px}
 <a class="c cat" href="/revel-catering-builder/"><div class="pic"><img src="img/revel-buffet.jpg" alt="A drawn buffet table with bases, proteins, veggies and sauces laid out in order"></div><div class="tx"><h3>Build your buffet</h3><p>Pick your bars and toppings and watch the table fill up. You’ll see an estimate as you go, then send it to us.</p><span class="go">Build a Revel buffet</span></div></a>
 <a class="c team" href="/revel-team-orders/"><div class="pic"><img src="img/revel-wraps.jpg" alt="Six Revel burritos in to-go bowls with chips and salsa" loading="lazy"></div><div class="tx"><h3>Order for a team</h3><p>Share one link. Everyone picks their own meal, and we label each one by name.</p><span class="go">Start a team order</span></div></a>
 <a class="c mac" href="/revel-build-your-macros/"><div class="pic"><img src="img/revel-meal-prep.jpg" alt="Stacked containers of meal prep proteins, veggies, rice and sauces" loading="lazy"></div><div class="tx"><h3>Build your macros</h3><p>Add up the calories, protein, carbs and fat in your meal prep.</p><span class="go">Count my macros</span></div></a>
-</div><div class="more"><a href="Revel-Kitchen-Nutrition-Guide.pdf">Nutrition and allergen guide (PDF)</a><a href="https://orderrevelkitchen.com">Order online</a></div></div></section>
+<a class="c ord" href="https://orderrevelkitchen.com"><div class="pic"><img src="img/rk-order.jpg" alt="A Revel bowl being made with braised beef, sweet potatoes, brown rice and pickled onions" width="1200" height="800" loading="lazy"></div><div class="tx"><h3>Order online</h3><p>Bowls and more, made when you order.</p><span class="go">Order from Revel</span></div></a>
+<a class="c alg" href="Revel-Kitchen-Nutrition-Guide.pdf"><div class="pic"><img src="img/rk-allergy.jpg" alt="Pages from the Revel Kitchen nutrition and allergen guide" width="1200" height="800" loading="lazy"></div><div class="tx"><h3>Check allergens and nutrition</h3><p>See the allergens, ingredients, calories and macros for what’s on our menu.</p><span class="go">Open the guide (PDF)</span></div></a>
+</div></div></section>
 </main><footer class="in">Allergies? Tell us when you order. The nutrition guides are estimates, and our kitchens handle common allergens.</footer>
 </body></html>
