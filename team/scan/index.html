@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Scan a document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181a);--ink:light-dark(#231f20,#f2f0ea);--sub:light-dark(#5a5a5a,#b9b6ae);--line:light-dark(#dcdcdc,#383b3e);--bad:light-dark(#b3123f,#ff7ba4);--ok:light-dark(#2c6b1f,#9ed48b);--soft:light-dark(#f4f3ef,#222528);--a:#53bdd7;--af:#231f20}
+body.mt{--a:#c8102e;--af:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible,label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3{margin:0;font-weight:850;font-stretch:112%;line-height:1.05;letter-spacing:-.015em}
+.wrap{max-width:760px;margin:0 auto;padding-inline:18px}
+.bar{display:flex;gap:4px 20px;align-items:center;padding-top:calc(10px + env(safe-area-inset-top,0px))}.bar .sp{flex:1}
+.txt{border:0;background:none;padding:10px 0;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:3px;color:inherit;display:inline-flex;align-items:center}
+h1{font-size:clamp(34px,8vw,54px);margin:8px 0 4px}.sub{color:var(--sub);margin:0 0 16px}
+.locs{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px;width:max-content;max-width:100%}
+.locs button{border:0;background:none;padding:0 14px;min-height:44px;font-weight:650}.locs button+button{border-left:1px solid var(--line)}.locs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:8px 0}
+.tabs button{border:0;background:var(--soft);min-height:54px;padding:6px;font-weight:750;line-height:1.15}.tabs [aria-selected=true]{background:var(--a);color:var(--af)}
+.sec{padding:14px 0 90px}
+.f{display:block;font-weight:700;margin:26px 0 8px;font-size:18px}.m{color:var(--sub);font-size:15px;margin:6px 0 0}
+input[type=text]{width:100%;border:1px solid var(--sub);border-radius:6px;background:transparent;padding:12px;min-height:50px;font-size:17px}
+.cam{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--a);color:var(--af);min-height:168px;padding:20px;cursor:pointer}
+.cam svg{width:84px;height:84px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cam b{display:block;font-size:clamp(25px,6vw,34px);font-weight:850;font-stretch:108%;line-height:1.08}.cam span span{display:block;margin-top:6px}
+.alt{display:flex;align-items:center;justify-content:center;min-height:60px;border:2px solid var(--line);margin-top:6px;font-weight:700;cursor:pointer;text-align:center;padding:8px}
+.hid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.go{display:block;width:100%;border:0;border-radius:6px;background:var(--a);color:var(--af);min-height:60px;font-weight:800;font-size:20px;margin-top:26px}.go:disabled{opacity:.5}
+.crop{display:grid;justify-items:center;background:#231f20;margin-top:12px}.crop canvas{display:block;touch-action:none;cursor:grab;max-width:100%}
+.act{display:grid;grid-template-columns:auto auto 1fr;gap:8px;margin-top:10px}.act button{min-height:56px;border:2px solid var(--line);background:none;border-radius:6px;font-weight:750;padding:0 16px}.act .go{margin:0;background:var(--a);border-color:var(--a)}
+.pp{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.pp>span{position:relative;display:block;background:var(--soft);padding:6px 6px 0}.pp img{height:150px;width:auto;max-width:220px;display:block;border:1px solid var(--line)}
+.pp i{display:block;font-style:normal;font-size:14px;color:var(--sub);text-align:center;padding:3px 0}.pp .x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:#231f20;color:#fff;font-weight:800;font-size:18px}
+.pp .add{border:2px dashed var(--sub);min-width:116px;min-height:150px;display:grid;place-items:center;text-align:center;padding:10px;font-weight:700;cursor:pointer}
+.pdf{display:grid;place-items:center;width:116px;height:150px;font-weight:850;font-size:26px;border:1px solid var(--line);background:var(--bg)}
+.ty{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ty button{text-align:left;border:1px solid var(--line);background:none;padding:10px 12px;min-height:58px;font-weight:650;line-height:1.2}
+.ty button:first-child{grid-column:1/-1;font-size:18px;font-weight:800}.ty [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{border-top:1px solid var(--line);padding:13px 0}.card b{display:block;font-size:17px;overflow-wrap:anywhere;line-height:1.25}.card .m{margin:3px 0 0}.look{color:var(--bad);font-weight:750}
+.own{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:8px}
+#msg{padding:14px;margin:0 0 14px;background:var(--soft);font-weight:650}#msg.bad{border:2px solid var(--bad)}#msg.good{border:2px solid var(--ok)}
+a{color:inherit}
+</style></head><body>
+<div class="wrap"><div class="bar"><a class="txt" href="../" id="home"></a><span class="sp"></span><button class="txt" id="lang"></button></div>
+<h1 id="h"></h1><p class="sub" id="where"></p><div class="locs" id="locs" hidden></div><div id="msg" role="status" hidden></div>
+<div id="app" hidden><div class="tabs" role="tablist" id="tabs"></div><main class="sec" id="sec"></main></div></div>
+<script src="data.js"></script>
+<script>
+/* data.js holds BR (rk or mt) and CFG, the scrambled Drive addresses. The store keys come from the maintenance page next door, so there is one copy of them. */
+document.body.className=BR;
+const $=i=>document.getElementById(i);
+const st=s=>({g(k){try{return s().getItem(k)}catch(e){return null}},s(k,v){try{s().setItem(k,v)}catch(e){}}}),ls=st(()=>localStorage),ss=st(()=>sessionStorage);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang=ls.g("hub:lang")==="es"?"es":"en",W,L,X,D=null,tab="s",busy=false,note=null;
+/* The document being scanned: finished pages, photos still to crop, or one PDF. */
+const fresh=()=>({id:[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(16).padStart(2,"0")).join(""),pages:[],q:[],pdf:null,type:"auto",note:""});
+let S=null,C=null;const MAXP=15,MAXB=6.4e6;
+const T={
+en:{home:"Team tools",o:"Español",h:"Scan a document",ts:"Scan",tr:"Recent scans",cam:"Take a photo",camd:"Lay it flat on a dark surface, in good light. One document at a time.",pick:"Choose photos or a PDF from this device",
+ line:"Line up the corners",lined:"Drag the dots to the corners of the paper.",rot:"Turn",skip:"Discard",use:"Use this page",
+ pages:"Pages",pg:"Page {n}",add:"Add a page",rm:"Remove page {n}",what:"What is it?",note:"Note (optional)",noteh:"Anything that helps find it later",noteE:"Whose is it, and what is it?",noteEh:"Jane Doe, W-4",emp:"Only the owners can open employee paperwork.",
+ name:"Your name",send:"Save to Google Drive",sending:"Sending. Keep this page open…",sent:"Saved to Google Drive.",sorting:"Saved to Google Drive. Naming and filing it now…",filed:"Filed: {n}",look:"Saved, but we couldn’t tell what it is. It’s in the “To sort” folder.",
+ nof:"Not confirmed yet. Check your connection, then try again. It won’t be saved twice.",again:"Try again",needn:"Add your name first.",needw:"Say whose paperwork it is and what kind.",img:"That photo couldn’t be opened. Try taking it again.",big:"That PDF is too big. The limit is 6 MB.",max:"That’s the most pages one scan can hold ({n}). Save it, then scan the rest.",
+ none:"No scans yet.",by:"{t}. Scanned by {w}, {d}",pn:"{n} pages",sg:"Being sorted…",open:"Open",fold:"Open the Drive folder",efold:"Employee paperwork folder",log:"Scan log",load:"Loading…",lf:"Couldn’t load the list. Check your connection.",old:"This browser is too old to open this page. Update it or use Chrome.",priv:"Employee paperwork"},
+es:{home:"Herramientas del equipo",o:"English",h:"Escanear un documento",ts:"Escanear",tr:"Escaneos recientes",cam:"Tomar una foto",camd:"Ponlo plano sobre algo oscuro, con buena luz. Un documento a la vez.",pick:"Elegir fotos o un PDF de este dispositivo",
+ line:"Ajusta las esquinas",lined:"Arrastra los puntos a las esquinas del papel.",rot:"Girar",skip:"Descartar",use:"Usar esta página",
+ pages:"Páginas",pg:"Página {n}",add:"Agregar página",rm:"Quitar página {n}",what:"¿Qué es?",note:"Nota (opcional)",noteh:"Algo que ayude a encontrarlo después",noteE:"¿De quién es y qué es?",noteEh:"Jane Doe, W-4",emp:"Solo los dueños pueden abrir los papeles de empleados.",
+ name:"Tu nombre",send:"Guardar en Google Drive",sending:"Enviando. Deja esta página abierta…",sent:"Guardado en Google Drive.",sorting:"Guardado en Google Drive. Ahora se le pone nombre y se archiva…",filed:"Archivado: {n}",look:"Guardado, pero no se pudo saber qué es. Está en la carpeta “To sort”.",
+ nof:"Todavía no está confirmado. Revisa tu conexión e intenta otra vez. No se guardará dos veces.",again:"Intentar otra vez",needn:"Primero escribe tu nombre.",needw:"Escribe de quién es y qué tipo de papel es.",img:"No se pudo abrir esa foto. Tómala otra vez.",big:"Ese PDF es muy grande. El límite es 6 MB.",max:"Es el máximo de páginas por escaneo ({n}). Guárdalo y luego escanea el resto.",
+ none:"Todavía no hay escaneos.",by:"{t}. Escaneado por {w}, {d}",pn:"{n} páginas",sg:"Archivando…",open:"Abrir",fold:"Abrir la carpeta de Drive",efold:"Carpeta de papeles de empleados",log:"Registro de escaneos",load:"Cargando…",lf:"No se pudo cargar la lista. Revisa tu conexión.",old:"Este navegador es muy viejo para abrir esta página. Actualízalo o usa Chrome.",priv:"Papeles de empleados"}};
+const TY={auto:["Not sure, sort it for me","No sé, archívalo por mí"],invoice:["Invoice or delivery slip","Factura o nota de entrega"],receipt:["Receipt","Recibo"],inspect:["Inspection or permit","Inspección o permiso"],repair:["Repair or service","Reparación o servicio"],log:["Checklist or temp log","Lista o registro de temperaturas"],bill:["Bill, mail or notice","Cuenta, carta o aviso"],cater:["Catering or customer form","Catering o formulario de cliente"],emp:["Employee paperwork","Papeles de empleados"]};
+const FO={"Invoices and deliveries":"Facturas y entregas","Receipts":"Recibos","Inspections and permits":"Inspecciones y permisos","Repairs and service":"Reparaciones y servicio","Checklists and temperature logs":"Listas y temperaturas","Bills, mail and notices":"Cuentas, cartas y avisos","Catering and customers":"Catering y clientes","To sort":"Por clasificar","Employee paperwork":"Papeles de empleados"};
+const t=(k,o)=>{let s=T[lang][k];for(const x in o||{})s=s.replace("{"+x+"}",()=>o[x]);return s},u8=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const day=s=>{const d=new Date(s.replace(" ","T"));return isNaN(d)?s:d.toLocaleString(lang==="es"?"es-US":"en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};
+const aes=(k,use)=>crypto.subtle.importKey("raw",u8(k),"AES-GCM",false,[use]);
+async function feed(){const c="ABCD"["brentwood maplewood kirkwood motortown".split(" ").indexOf(L.id)];
+ const r=await fetch(W.feed+"/gviz/tq?tqx=out:json&headers=0&sheet=Scans&range="+c+"2:"+c+"3&_="+Date.now(),{cache:"no-store"}),x=await r.text(),j=JSON.parse(x.slice(x.indexOf("{"),x.lastIndexOf("}")+1));
+ const v=(j.table.rows||[]).map(q=>q.c[0]&&q.c[0].v||"").filter(Boolean).map(s=>s.slice(1));if(v.length<2)return {ids:[],list:[]};
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(v[0])},await aes(L.key,"decrypt"),u8(v[1]))))}
+function say(m,c,retry){note=m?{m,c,retry}:null;$("msg").hidden=!m;$("msg").className=c||"";$("msg").innerHTML=m?esc(m)+(retry?` <button class="txt" id="rt">${t("again")}</button>`:""):"";if(m)$("msg").scrollIntoView({block:"nearest"})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---- Photo to clean page ---- */
+const cv=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+const loadImg=f=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,2600/Math.max(im.naturalWidth,im.naturalHeight)),c=cv(Math.round(im.naturalWidth*s),Math.round(im.naturalHeight*s));c.getContext("2d",{willReadFrequently:true}).drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.width>20&&c.height>20?c:null)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u});
+const turn=c=>{const o=cv(c.height,c.width),g=o.getContext("2d",{willReadFrequently:true});g.translate(o.width,0);g.rotate(Math.PI/2);g.drawImage(c,0,0);return o};
+/* Finds the paper: the biggest bright, colorless shape that fills four corners well. Returns fractions of the photo. */
+function corners(c){const s=260/Math.max(c.width,c.height),w=Math.round(c.width*s),h=Math.round(c.height*s),k=cv(w,h),g=k.getContext("2d");g.drawImage(c,0,0,w,h);const p=g.getImageData(0,0,w,h).data,n=w*h,v=new Uint8Array(n),H=new Array(256).fill(0);
+ for(let i=0;i<n;i++){const r=p[i*4],q=p[i*4+1],b=p[i*4+2],x=Math.max(0,.3*r+.59*q+.11*b-.7*(Math.max(r,q,b)-Math.min(r,q,b)));v[i]=x;H[v[i]]++}
+ let sum=0,wB=0,sB=0,best=0,th=127;for(let i=0;i<256;i++)sum+=i*H[i];for(let i=0;i<256;i++){wB+=H[i];if(!wB||wB===n)continue;sB+=i*H[i];const d=sB/wB-(sum-sB)/(n-wB),z=wB*(n-wB)*d*d;if(z>best){best=z;th=i}}
+ const all=[[.02,.02],[.98,.02],[.98,.98],[.02,.98]],Q=new Int32Array(n);let win=null,sc=0;
+ /* Shadows can hide part of the paper, so try a few brightness cutoffs and keep the biggest clean four-sided shape. */
+ for(const f of [1.12,1,.88,.77,.67,.58,.5]){const T=th*f,m=new Uint8Array(n);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;m[i]=v[i]>T&&v[i-1]>T&&v[i+1]>T&&v[i-w]>T&&v[i+w]>T?1:0}
+  let top=null;for(let i=0;i<n;i++)if(m[i]===1){let a=0,b=1;Q[0]=i;m[i]=2;const e=[[1e9],[1e9],[1e9],[1e9]];while(a<b){const j=Q[a++],x=j%w,y=(j-x)/w;[x+y,y-x,-x-y,x-y].forEach((z,o)=>{if(z<e[o][0])e[o]=[z,x,y]});for(const o of [j-1,j+1,j-w,j+w])if(m[o]===1){m[o]=2;Q[b++]=o}}if(!top||b>top.b)top={b,e}}
+  if(!top)continue;const P=top.e.map(z=>[z[1],z[2]]);let A=0;P.forEach((a,i)=>{const b=P[(i+1)%4];A+=a[0]*b[1]-b[0]*a[1]});A=Math.abs(A)/2;const fill=top.b/A;
+  const sq=P.every((a,i)=>{const b=P[(i+1)%4],c=P[(i+3)%4],o=P[(i+2)%4],u=[b[0]-a[0],b[1]-a[1]],z=[c[0]-a[0],c[1]-a[1]],U=Math.hypot(...u),V=Math.hypot(...z),k=U/Math.hypot(o[0]-c[0],o[1]-c[1]);return Math.abs((u[0]*z[0]+u[1]*z[1])/(U*V))<.4&&k>.62&&k<1.6});
+  if(sq&&A>n*.1&&A<n*.95&&fill>.86&&fill<1.2&&A*Math.min(1,fill)>sc){sc=A*Math.min(1,fill);win=P}}
+ if(!win)return all;const mx=win.reduce((s,a)=>s+a[0],0)/4,my=win.reduce((s,a)=>s+a[1],0)/4;
+ return win.map(([x,y])=>[Math.min(1,Math.max(0,(x+.5+Math.sign(x-mx))/w)),Math.min(1,Math.max(0,(y+.5+Math.sign(y-my))/h))])}
+function solve(A,b){const n=8;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=[];for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i]}return x}
+/* Pulls the paper flat, then evens out shadows so the page reads white. */
+function flatten(c,q){const P=q.map(([x,y])=>[x*(c.width-1),y*(c.height-1)]),ds=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]);let w=Math.max(ds(0,1),ds(3,2)),h=Math.max(ds(0,3),ds(1,2));const lim=Math.max(w,h)/Math.min(w,h)>2.2?2600:2000,s=Math.min(1,lim/Math.max(w,h));w=Math.max(40,Math.round(w*s));h=Math.max(40,Math.round(h*s));
+ const A=[],b=[];[[0,0],[w-1,0],[w-1,h-1],[0,h-1]].forEach(([x,y],i)=>{const [u,v]=P[i];A.push([x,y,1,0,0,0,-x*u,-y*u]);b.push(u);A.push([0,0,0,x,y,1,-x*v,-y*v]);b.push(v)});const m=solve(A,b);
+ const src=c.getContext("2d",{willReadFrequently:true}).getImageData(0,0,c.width,c.height).data,W0=c.width,o=cv(w,h),g=o.getContext("2d"),im=g.createImageData(w,h),d=im.data,MX=c.width-2,MY=c.height-2;
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){const z=m[6]*x+m[7]*y+1;let u=(m[0]*x+m[1]*y+m[2])/z,v=(m[3]*x+m[4]*y+m[5])/z;u=u<0?0:u>MX?MX:u;v=v<0?0:v>MY?MY:v;const a=u|0,e=v|0,fx=u-a,fy=v-e,j=(e*W0+a)*4,k=j+W0*4,p=(1-fx)*(1-fy),r=fx*(1-fy),l=(1-fx)*fy,n=fx*fy;for(let n0=0;n0<3;n0++)d[i+n0]=src[j+n0]*p+src[j+4+n0]*r+src[k+n0]*l+src[k+4+n0]*n;d[i+3]=255}
+ const B=Math.max(24,Math.round(Math.max(w,h)/40)),gw=Math.ceil(w/B),gh=Math.ceil(h/B);let G=new Float32Array(gw*gh);
+ for(let r=0;r<gh;r++)for(let q0=0;q0<gw;q0++){const hh=new Uint16Array(256);let n=0;for(let y=r*B;y<Math.min(h,r*B+B);y+=2)for(let x=q0*B;x<Math.min(w,q0*B+B);x+=2){const i=(y*w+x)*4;hh[(d[i]*77+d[i+1]*151+d[i+2]*28)>>8]++;n++}let k=255,a=0;while(k>0&&(a+=hh[k])<n*.15)k--;G[r*gw+q0]=k}
+ const pick=(R,f)=>{const o=new Float32Array(G.length);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let a=[];for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<gw&&Y<gh)a.push(G[Y*gw+X])}o[y*gw+x]=f(a)}G=o};
+ pick(2,a=>Math.max(...a));pick(2,a=>a.reduce((s,x)=>s+x,0)/a.length);
+ const lut=new Uint8ClampedArray(1024);for(let i=0;i<1024;i++){const z=i/255;lut[i]=255*Math.min(1,Math.max(0,(z-.12)/.8))}
+ for(let y=0,i=0;y<h;y++){const Y=Math.min(gh-1,Math.max(0,y/B-.5)),y0=Y|0,y1=Math.min(gh-1,y0+1),fy=Y-y0;for(let x=0;x<w;x++,i+=4){const Z=Math.min(gw-1,Math.max(0,x/B-.5)),x0=Z|0,x1=Math.min(gw-1,x0+1),fx=Z-x0,bg=(G[y0*gw+x0]*(1-fx)+G[y0*gw+x1]*fx)*(1-fy)+(G[y1*gw+x0]*(1-fx)+G[y1*gw+x1]*fx)*fy,k=255/Math.max(75,bg);d[i]=lut[d[i]*k|0];d[i+1]=lut[d[i+1]*k|0];d[i+2]=lut[d[i+2]*k|0]}}
+ g.putImageData(im,0,0);return o}
+const blob=(c,q)=>new Promise(r=>c.toBlob(r,"image/jpeg",q));
+async function page(c){let b;for(const q of [.68,.55,.42,.3]){b=await blob(c,q);if(b.size<420000)break}return {w:c.width,h:c.height,j:new Uint8Array(await b.arrayBuffer()),u:URL.createObjectURL(b)}}
+function pdf(ps){const E=new TextEncoder(),out=[],off=[];let n=0;const put=x=>{const b=typeof x==="string"?E.encode(x):x;out.push(b);n+=b.length},ob=(i,x)=>{off[i]=n;put(i+" 0 obj\n"+x+"\nendobj\n")};
+ put("%PDF-1.4\n");ob(1,"<</Type/Catalog/Pages 2 0 R>>");ob(2,`<</Type/Pages/Count ${ps.length}/Kids[${ps.map((_,i)=>3+i*3+" 0 R").join(" ")}]>>`);
+ ps.forEach((p,i)=>{const a=3+i*3,k=792/Math.max(p.w,p.h),w=(p.w*k).toFixed(2),h=(p.h*k).toFixed(2),s=`q ${w} 0 0 ${h} 0 0 cm /I Do Q`;ob(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`);ob(a+1,`<</Length ${s.length}>>\nstream\n${s}\nendstream`);
+  off[a+2]=n;put(`${a+2} 0 obj\n<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.j.length}>>\nstream\n`);put(p.j);put("\nendstream\nendobj\n")});
+ const x=n,N=3+ps.length*3;put(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)put(String(off[i]).padStart(10,"0")+" 00000 n \n");put(`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return join(out,n)}
+function join(a,n){const r=new Uint8Array(n??a.reduce((s,x)=>s+x.length,0));let i=0;for(const x of a){r.set(x,i);i+=x.length}return r}
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+
+/* ---- Sending ---- */
+async function send(){if(busy)return;busy=true;const me=S,loc=L;let ok=false;draw();say(t("sending"));
+ try{const file=me.pdf?me.pdf.b:pdf(me.pages),meta=new TextEncoder().encode(JSON.stringify({id:me.id,type:me.type,who:me.who,note:me.note.trim(),pages:me.pages.length||null})),len=new Uint8Array(4);new DataView(len.buffer).setUint32(0,meta.length);
+  const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode("scan:"+loc.id)},await aes(loc.key,"encrypt"),join([len,meta,file]));
+  await fetch(X.hook,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({v:1,loc:loc.id,iv:b64(iv),ct:b64(new Uint8Array(ct))})});
+  /* A scan only counts as saved once the shared list shows it back. */
+  for(let i=0;i<30&&!ok;i++){await wait(3000);try{const d=await feed();if(d.ids.includes(me.id)){D=d;ok=true}}catch(e){}}}catch(e){}
+ busy=false;if(!ok){draw();say(t("nof"),"bad",send);return}
+ me.pages.forEach(p=>URL.revokeObjectURL(p.u));S=null;const f=()=>D.list.find(x=>x.id===me.id)||{};tab="s";draw();
+ if(f().s==="Sorting"){say(t("sorting"),"good");for(let i=0;i<20&&f().s==="Sorting";i++){await wait(3000);if(L!==loc)return;try{D=await feed()}catch(e){}}if(busy||S)return;if(tab==="r")draw()}
+ const r=f();say(r.s==="Needs a look"?t("look"):r.s==="Filed"&&r.l?t("filed",{n:r.n}):t("sent"),"good")}
+
+/* ---- Screens ---- */
+const camI='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20V10h10M46 10h10v10M56 44v10H46M18 54H8V44M20 16h17l7 7v25H20zM37 16v7h7M26 31h12M26 39h12"/></svg>';
+const inp=(cam,id)=>`<input class="hid" type="file" id="${id}" accept="${cam?"image/*":"image/*,application/pdf"}" ${cam?'capture="environment"':"multiple"}>`;
+function start(){return `<label class="cam">${camI}<span><b>${t("cam")}</b><span>${t("camd")}</span></span>${inp(1,"f1")}</label><label class="alt">${t("pick")}${inp(0,"f2")}</label>`}
+function crop(){return `<h2 style="font-size:26px">${t("line")}</h2><p class="m">${t("lined")}</p><div class="crop"><canvas id="cc" aria-label="${t("line")}"></canvas></div><div class="act"><button id="cr">${t("rot")}</button><button id="cx">${t("skip")}</button><button class="go" id="cu">${t("use")}</button></div>`}
+function form(){const e=S.type==="emp",i=lang==="es"?1:0;return `<div class="f" style="margin-top:0">${t("pages")}</div><div class="pp">${S.pdf?`<span><span class="pdf">PDF</span><i>${esc(S.pdf.n)}</i><button class="x" data-rm="0" aria-label="${t("rm",{n:1})}">×</button></span>`:S.pages.map((p,n)=>`<span><img src="${p.u}" alt="${t("pg",{n:n+1})}"><i>${t("pg",{n:n+1})}</i><button class="x" data-rm="${n}" aria-label="${t("rm",{n:n+1})}">×</button></span>`).join("")+(S.pages.length<MAXP?`<label class="add">${t("add")}${inp(1,"f1")}</label>`:"")}</div>
+ <div class="f">${t("what")}</div><div class="ty">${Object.entries(TY).map(([k,n])=>`<button data-ty="${k}" aria-pressed="${S.type===k}">${esc(n[i])}</button>`).join("")}</div>${e?`<p class="m">${t("emp")}</p>`:""}
+ <label class="f" for="nt">${t(e?"noteE":"note")}</label><input type="text" id="nt" maxlength="120" placeholder="${esc(t(e?"noteEh":"noteh"))}" value="${esc(S.note)}">
+ <label class="f" for="who">${t("name")}</label><input type="text" id="who" maxlength="60" autocomplete="name" value="${esc(S.who??W.me??ls.g("mnt:who")??"")}"><button class="go" id="snd">${t("send")}</button>`}
+function list(){return (W.me?`<div class="own"><a class="txt" href="${X.root}" target="_blank" rel="noopener">${t("fold")}</a><a class="txt" href="${X.emp}" target="_blank" rel="noopener">${t("efold")}</a><a class="txt" href="${X.log}" target="_blank" rel="noopener">${t("log")}</a></div>`:"")+
+ (D?D.list.length?D.list.map(r=>{const pv=r.t==="Employee paperwork",ty=lang==="es"?FO[r.t]||r.t:r.t;return `<div class="card"><b>${r.s==="Sorting"?t("sg"):pv?t("priv"):esc(r.n)}</b><p class="m">${r.s==="Needs a look"?`<span class="look">${esc(ty)}</span>`:""}${esc(t("by",{t:r.s==="Needs a look"||pv||!ty?"":ty,w:r.by,d:day(r.at)}).replace(/^\. /,r.s==="Needs a look"?". ":""))}${+r.p>1?", "+t("pn",{n:r.p}):""}${W.me&&r.l?`. <a href="${esc(r.l)}" target="_blank" rel="noopener">${t("open")}</a>`:""}</p></div>`}).join(""):`<p style="font-size:20px;font-weight:700">${t("none")}</p>`:`<p class="m">${t("load")}</p>`)}
+function draw(){document.documentElement.lang=lang;document.title=t("h");$("home").textContent=t("home");$("lang").textContent=t("o");$("h").textContent=t("h");if(!W||!X)return;
+ $("where").textContent=L.name;$("locs").hidden=W.locs.length<2;$("locs").innerHTML=W.locs.map(l=>`<button data-l="${l.id}" aria-pressed="${l===L}">${esc(l.short)}</button>`).join("");$("app").hidden=false;
+ const cr=S&&S.q.length;$("tabs").hidden=!!cr;$("tabs").innerHTML=[["s","ts"],["r","tr"]].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${t(n)}</button>`).join("");
+ $("sec").innerHTML=tab==="r"?list():cr?crop():S&&(S.pages.length||S.pdf)?form():start();if(tab==="s"&&cr)stage();for(const b of document.querySelectorAll(".go,.x,.ty button,.locs button,.tabs button"))b.disabled=busy}
+function stage(){const c=S.q[0],k=$("cc"),mw=Math.min(724,k.parentNode.clientWidth),mh=Math.max(260,innerHeight*.6),s=Math.min(mw/c.width,mh/c.height),r=Math.min(2,devicePixelRatio||1),w=Math.round(c.width*s),h=Math.round(c.height*s);
+ if(!C||C.c!==c)C={c,q:corners(c),d:-1};k.width=w*r;k.height=h*r;k.style.width=w+"px";k.style.height=h+"px";const small=cv(w*r,h*r);small.getContext("2d").drawImage(c,0,0,w*r,h*r);const g=k.getContext("2d");
+ const paint=()=>{g.setTransform(1,0,0,1,0,0);g.drawImage(small,0,0);g.scale(r,r);const P=C.q.map(([x,y])=>[x*w,y*h]);g.beginPath();g.rect(0,0,w,h);P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle="rgba(20,18,19,.55)";g.fill("evenodd");
+  g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.lineWidth=3;g.strokeStyle="#53bdd7";g.stroke();for(const [x,y] of P){g.beginPath();g.arc(x,y,13,0,7);g.fillStyle="rgba(83,189,215,.35)";g.fill();g.lineWidth=3;g.strokeStyle="#fff";g.stroke()}
+  if(C.d>=0){const [x,y]=P[C.d],R=52,ox=x<w/2?w-R-8:R+8,oy=R+8;g.save();g.beginPath();g.arc(ox,oy,R,0,7);g.fillStyle="#231f20";g.fill();g.clip();const z=2.2;g.drawImage(small,ox-x*z,oy-y*z,w*z,h*z);g.strokeStyle="#c80f61";g.lineWidth=2;g.beginPath();g.moveTo(ox-10,oy);g.lineTo(ox+10,oy);g.moveTo(ox,oy-10);g.lineTo(ox,oy+10);g.stroke();g.restore();g.beginPath();g.arc(ox,oy,R,0,7);g.strokeStyle="#fff";g.lineWidth=3;g.stroke()}};
+ let dx=0,dy=0;k.onpointerdown=e=>{const b=k.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=1e9;C.q.forEach(([a,o],i)=>{const d=Math.hypot(a*w-x,o*h-y);if(d<m){m=d;C.d=i}});if(m>70){C.d=-1;return}dx=C.q[C.d][0]*w-x;dy=C.q[C.d][1]*h-y;k.setPointerCapture(e.pointerId);e.preventDefault();paint()};
+ k.onpointermove=e=>{if(C.d<0)return;const b=k.getBoundingClientRect();C.q[C.d]=[Math.min(1,Math.max(0,(e.clientX-b.left+dx)/w)),Math.min(1,Math.max(0,(e.clientY-b.top+dy)/h))];paint()};k.onpointerup=k.onpointercancel=()=>{C.d=-1;paint()};paint()}
+const keep=()=>{if(S&&$("nt")){S.note=$("nt").value;S.who=$("who").value}};
+async function load(){D=null;const l=L;try{const d=await feed();if(l!==L)return;D=d}catch(e){if(l===L&&tab==="r")say(t("lf"),"bad",load)}if(tab==="r")draw()}
+async function take(files){keep();say("");S=S||fresh();for(const f of files){if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){if(f.size>MAXB){say(t("big"),"bad");continue}if(S.pages.length||S.q.length||S.pdf)continue;S.pdf={n:f.name,b:new Uint8Array(await f.arrayBuffer())};break}
+  if(S.pages.length+S.q.length>=MAXP){say(t("max",{n:MAXP}),"bad");break}const c=await loadImg(f);if(c)S.q.push(c);else say(t("img"),"bad")}
+ if(!S.pages.length&&!S.q.length&&!S.pdf)S=null;draw();if(!note)scrollTo(0,0)}
+document.addEventListener("click",async e=>{const q=s=>e.target.closest(s);let b;
+ if(q("#rt")){const r=note&&note.retry;if(r)r();return}
+ if(q("#lang")){keep();lang=lang==="en"?"es":"en";ls.s("hub:lang",lang);if(!busy)say("");draw();return}
+ if(busy||!W)return;
+ if(b=q("[data-l]")){if(b.dataset.l===L.id)return;keep();L=W.locs.find(l=>l.id===b.dataset.l);ls.s("mnt:loc",L.id);await cfg();draw();load();return}
+ if(b=q("[data-t]")){keep();tab=b.dataset.t;if(!(note&&note.retry))say("");draw();if(tab==="r")load();return}
+ if(q("#cr")){S.q[0]=turn(S.q[0]);C=null;draw();return}
+ if(q("#cx")){S.q.shift();C=null;if(!S.q.length&&!S.pages.length)S=null;draw();return}
+ if(q("#cu")){b=q("#cu");b.disabled=true;const c=S.q[0],k=C.q;await wait(30);const p=await page(flatten(c,k));S.pages.push(p);S.q.shift();C=null;draw();scrollTo(0,0);return}
+ if(b=q("[data-rm]")){e.preventDefault();keep();if(S.pdf)S.pdf=null;else URL.revokeObjectURL(S.pages.splice(+b.dataset.rm,1)[0].u);if(!S.pages.length&&!S.pdf)S=null;draw();return}
+ if(b=q("[data-ty]")){keep();S.type=b.dataset.ty;const y=scrollY;draw();scrollTo(0,y);const f=document.querySelector(`[data-ty=${S.type}]`);if(f)f.focus({preventScroll:true});return}
+ if(q("#snd")){keep();if(!(S.who||"").trim()){say(t("needn"),"bad");return}S.who=S.who.trim();if(S.type==="emp"&&!S.note.trim()){say(t("needw"),"bad");return}if(!W.me)ls.s("mnt:who",S.who);send()}});
+document.addEventListener("change",e=>{if(e.target.type==="file"&&e.target.files.length&&!busy)take([...e.target.files])});
+addEventListener("resize",()=>{if(S&&S.q.length&&tab==="s"&&$("cc")&&C&&C.d<0)stage()});
+addEventListener("beforeunload",e=>{if(busy||S)e.preventDefault()});
+async function cfg(){const c=CFG[L.id];X=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(c.iv)},await aes(L.key,"decrypt"),u8(c.ct))))}
+draw();
+(async()=>{const p=ss.g("hub:pin")||ls.g("hub:pin");if(!p){location.replace("../");return}say(t("load"));const Z=self.crypto&&crypto.subtle;if(!Z){say(t("old"),"bad");return}
+ let ENC;try{const h=await(await fetch("../maintenance/")).text();ENC=JSON.parse(h.match(/const ENC=(\{.*?\]\}),BR/)[1])}catch(e){say(t("lf"),"bad",()=>location.reload());return}
+ const base=await Z.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]),k=await Z.deriveKey({name:"PBKDF2",salt:u8(ENC.salt),iterations:ENC.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+ for(const o of ENC.k)try{W=JSON.parse(new TextDecoder().decode(await Z.decrypt({name:"AES-GCM",iv:u8(o.iv)},k,u8(o.ct))));break}catch(e){}
+ if(!W){location.replace("../");return}
+ L=W.locs.find(l=>l.id===(ls.g("mnt:loc")||ls.g("hub:rk")))||W.locs[0];try{await cfg()}catch(e){say(t("old"),"bad");return}say("");draw();load()})();
+</script></body></html>
