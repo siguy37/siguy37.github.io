@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181a);--ink:light-dark(#231f20,#f2f0ea);--sub:light-dark(#5a5a5a,#b9b6ae);--line:light-dark(#dcdcdc,#383b3e);--bad:light-dark(#b3123f,#ff7ba4);--ok:light-dark(#2c6b1f,#9ed48b);--soft:light-dark(#f4f3ef,#222528);--a:#53bdd7;--af:#231f20}
+body.mt{--a:#c8102e;--af:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3{margin:0;font-weight:850;font-stretch:112%;line-height:1.05;letter-spacing:-.015em}
+.wrap{max-width:760px;margin:0 auto;padding-inline:18px}
+.bar{display:flex;gap:4px 20px;align-items:center;padding-top:calc(10px + env(safe-area-inset-top,0px))}.bar .sp{flex:1}
+.txt{border:0;background:none;padding:10px 0;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:3px;color:inherit;display:inline-flex;align-items:center}
+h1{font-size:clamp(34px,8vw,54px);margin:8px 0 4px}.sub{color:var(--sub);margin:0 0 16px}
+.locs{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px;width:max-content;max-width:100%}
+.locs button{border:0;background:none;padding:0 14px;min-height:44px;font-weight:650}.locs button+button{border-left:1px solid var(--line)}.locs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
+.tabs button{border:0;background:var(--soft);min-height:54px;padding:6px;font-weight:750;line-height:1.15}.tabs [aria-selected=true]{background:var(--a);color:var(--af)}
+.sec{padding:18px 0 120px}.sec h2{font-size:24px;margin:26px 0 10px}.sec h2:first-child{margin-top:4px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:6px}
+.pick button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:none;padding:9px 11px;min-height:56px;font-weight:650;line-height:1.2}
+.n{flex:none;min-width:30px;height:30px;padding:0 4px;border-radius:15px;display:grid;place-items:center;background:var(--a);color:var(--af);font-size:14px;font-weight:800}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=text],textarea{width:100%;border:1px solid var(--sub);border-radius:6px;background:transparent;padding:12px;min-height:50px;font-size:17px}textarea{min-height:120px;resize:vertical;display:block}
+label.f{display:block;font-weight:700;margin:22px 0 7px;font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two button{border:2px solid var(--line);background:none;min-height:66px;padding:8px;font-weight:750;font-size:18px;line-height:1.15}
+.two [aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.two .b[aria-pressed=true]{background:#b3123f;border-color:#b3123f;color:#fff}
+.go{display:block;width:100%;border:0;border-radius:6px;background:var(--a);color:var(--af);min-height:60px;font-weight:800;font-size:20px;margin-top:24px}.go:disabled{opacity:.5}
+.sel{display:flex;gap:12px;align-items:center;background:var(--soft);padding:12px;font-size:19px;font-weight:750}.sel .txt{margin-left:auto;font-size:16px;flex:none}
+.warn{border:2px solid var(--bad);padding:12px 14px;margin:12px 0 0}.warn b{color:var(--bad)}
+.ph{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ph img{width:84px;height:84px;object-fit:cover;display:block}.ph .add{border:2px dashed var(--sub);width:auto;padding:0 18px;min-height:84px;display:grid;place-items:center;font-weight:700;cursor:pointer;margin:0}.ph span{position:relative}.ph span button{position:absolute;right:2px;top:2px;width:32px;height:32px;border:0;border-radius:50%;background:#231f20;color:#fff;font-weight:800}
+.card{border-top:3px solid var(--ink);padding:14px 0 18px}.card h3{font-size:21px}.card p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-line}.m{color:var(--sub);font-size:15px}
+.down{color:var(--bad);font-weight:800}.okk{color:var(--ok);font-weight:800}
+.row{border-top:1px solid var(--line);display:grid;grid-template-columns:52px 1fr;align-items:start}.row>input{width:28px;height:28px;margin:15px 0 0 4px;accent-color:var(--ink)}
+.row summary{padding:11px 0;cursor:pointer;min-height:58px;list-style-position:outside}.row summary b{font-size:18px}.row summary span{display:block;font-size:15px;color:var(--sub)}.row ul{margin:0 0 8px;padding-left:20px}.row li{margin:4px 0}.row details p{margin:4px 0 12px;color:var(--sub);font-size:15px}
+.foot{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--ink);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:4}.foot .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}.foot .go{margin:0;min-height:52px;font-size:17px}
+#msg{padding:14px;margin:0 0 14px;background:var(--soft);font-weight:650}#msg.bad{border:2px solid var(--bad)}#msg.good{border:2px solid var(--ok)}
+.fix{background:var(--soft);padding:4px 14px 16px;margin-top:10px}.fix label.f{font-size:16px;margin:14px 0 5px}
+a{color:inherit}
+</style></head><body class="rk">
+<div class="wrap"><div class="bar"><a class="txt" href="../" id="home"></a><span class="sp"></span><button class="txt" id="lang"></button></div>
+<h1 id="h"></h1><p class="sub" id="where"></p><div class="locs" id="locs" hidden></div><div id="msg" role="status" hidden></div>
+<div id="app" hidden><div class="tabs" role="tablist" id="tabs"></div><main class="sec" id="sec"></main></div></div>
+<div class="foot" id="foot" hidden><div class="wrap"><input type="text" id="cw" maxlength="60"><button class="go" id="cs"></button></div></div>
+<script>
+const ENC={"iter": 1000000, "salt": "PKu7G6NgSCIPTMWe9C/yBg==", "k": [{"iv": "A7ES8XO2jtorQIW/", "ct": "mIrSuxtQurlcIFmGgitjR9hE1a+aJBRj6Fd50Bezlj3m1H4jF/fsCJ6EyDsS98Ix7SDVqn0psmrhEgJ6b0uVclFgkshzznTGuNBuSeXqTPS2gMagJsGqN3kERgOsezm9oqCoCih/d9x4QQtOEePiiSWXnp7FOYrEmUNgVOgKpsVOyiP0+I7YnYaeres5n8uyCvTq1KFSDx1L/0RBAf34VdpieohLJWumdXqKKtQ7xrvKwgv/PUvt6TkiSSdu4oZQRweKNxInaIofiQ8LKRrqA9CSjk8I7Sqza/hVPEsFqX9c6xyIt+qVjMw8r8d1ZGA6oh37Ov0clUSZ2U4VEQL7gPUt3DqInpRsjACiJ9DGL6PGY1l9vGtLNqOfXKo7m0vQH7BhHPmW2sUpbc/ruqH4FNRVsvMqCfguX+bDYIxZB4Je0N4XKxVN47Y9cXb03v3lxagBe9lpAXNaMTkgHx31a9HOCgic9yphh3LJYXSP3DIbZsiQRNVxLXsYranrIRU="}, {"iv": "8e0cv4DnaYX0LJTs", "ct": "s+zMMlz1+UURAer7j5zdjHylbNBYloi04x0F/Xo0fTXyKIXBRCJynqQAcA86KaRybTgrrsgCTeRcIyyh4yeYletndpU5Qfw/PnkHzO2yKZB7/TBo8jY+bZHxoNYVW1x/j+8WB6EVmR8zLnmK7YZVFTfh5WVzOJ/k1Vtz0JTDkTx7f5vzoIQ/94e2Hxr62GyY2b+hWz5HRF1M/+PKXjmhdhxZgHH/0TOC21RTEHZxJKyzxVAF1jgRu+uz7ezT43fV+uIJ5nDFIcuSR69CVnddFCveAUdM45ENPMF2tRPP+T8oJ2POUebh+pyd+ZXPIIG6ORSiyoxykHkssxNlmJRql9Jxz59okIz9PJ2CZyHhitmosfJ/1bngjqn+rv4Un7BmCPZOXcPdNdVHckPjTt2L2zFYQTX2mOSFL09paPHzRmEsySOYAileoO25KZij4sKiXupw1Kr+49iMpI9kgiGaRMNUM1fyv/GdpIL1eJ4G73wXfwWff5GQruWtxBTwv54="}, {"iv": "EYQH/RqY34U3QpJS", "ct": "omZrtwhkHscHQkzGasUYBFYwtLEYdjjX4JSsrevV9f469QkgtnyvxmfR6TmGz5SwWA8LXFHRnq4DlXYUQkAHUVXOmo7Nw5TbBWeOET1XHsbS/7t1jf2QQV5684ELCH2fiOjsAelELaC0wdPaYMDgOcH5XUNdrISKPja5GmViOMHsYWkIETgTRN6vdzgK/IgrdogvWSbcbhkMkZkY2TbsVE8VYDgW4v2DWFxzBAb9NpbyQBtBY5oESbSphViHP1/coSTSQGZopEXRwT2qjSem17OWH49aASEtScKRJktdJ1pB0647kbSjVnFJa0pX1+hIgNn5uM4+V7e3YngfQqJ7+8LWj6hDN8L7LJ6NawdWWUCvdX8xPb/jcDJBIDvjQ880SGBzWn3LAm4HnxNnOY9UoLcoT5vYLcR7Rd1KGUgAZP02lFS8DGKbe6AQW9oxkKh5DxErZse9OOdmOESyab9gTADe9zoAk2vbygRx8yBkeedkbuQq7oFCHSLCQRI="}, {"iv": "5luGO0Hz49/X/DmT", "ct": "i84wDBk5O8onyQ8l0Nb4aOBbapcH4a5IXdrm/TnsqTi68USzaLbDY3phMn1fz2eGLt3VR/0T5pSSa0rhHGquI9EC2wl/YZWFHygqShIUJmaNKSBfBoZCgwLDw16V+Sd9dKB/do6kFw4Ep3AAudlXD2IXguZ5lRDCKw9JuZWXwGeBUScUCuzxnxyY1hKnTblJz8H05z6ABD4VU7p+6+XtV6SZzqsgBPJidkbnKne+E9jU3eK6SVxQdFm30Af/AHP49LWSj4+kj8GOuFpVFpb4WW8yrvgu7QiRSeVPIEG9bKQcjhTEZfDrR+fdSBwNyn6sxfCoSD6yatvkbdK7Tt9zpY4X6P/NW6WDuyMcYNkU7oWK9rYdC4C4snuuB/B3kqLgYyuP6xJxktyk4VipuwG1jQE6rokiZW7pgomW1oRTce7OIoQulcDdAG3HdSR4D+FV6P4i/yx6C4oZR5uoeACuuBYzy0A41cGxjfatxgR5ycCn5Dr8v5AN6K0x7a3Rp05KW6SfvDlverbTlM1RzlElRQS1JERpl/C4Ac/Pn9k/nn6SRJd2dNo3XWwV8v8CJo8dWVCiBQ9GZOQ4NLO89PtsEMsUC3joS6L5B4zjhhhwBFOy0hp3Awisw91lp0/ef2OwgAVxbs3UCmRx5DUejlgVUDpYUamex5M9tDoZs0TVFZq9Ab9eSkC9k9ltbp7lYvXPR2GoSBWGUpNqEK6CqVpCI9X5gc3I4+AjzbtBf+c8dN0wzwiv4qM8/rAtmNY83vkuQJbqvpxNJPY1oF2I3frozIVh9wkqCBb30nqSCXRAcTnFPoHrY20VA3WKPRnkKcNqMpx57Fd8leqmsiIZOMhoyKyPZsiELiAtQBnnoq6yps968khdIoip7HxX30ay8NHA9pxbqdbq2qsLH6ck9P3YwB87N0zjjpJGNHBRXpkLPxnJZXYbRn5JcL/RaDenCt7+Pr5SM+42fSrDUv+aPnrd9BxxkcW6OoqILlIrRR+4TFTRrjjGPOjK2gVF2bkZ7X26HXoEnY8Jlu4Yk6+PPgT+CLWawwiEPfqCDrVVm0VLelhe00jr96Xpwcm7X4H8kn0yZsJZiWT4I84="}, {"iv": "hE5M28jr3+4qJ0zk", "ct": "e7fHk5Auja4Mt5Ev7CrR5YZQCQtjNO7k5xptX5Q0iDse3edVWoOCrcOo8fGpHJxPYmKjgPbF+u73uP19i4dBJcX7Rd9R0rjxU4UsesERLliJHkZNMITvq7eveb6PxIbUrxzYHAcKV/pe4yXdUfldd3CgaaVcBLY7WMZPNJYMJLLFBN2eQMR2SRDQswhkemoAdKhHKxNZylea5FuoBFLo/2jvE1Zm1odcTUprccvZ27vKd8G95pD0QbNOgrGsavuZyCFl3Qg1sZf6/jkKmGxIRt3QmdjEG3dsuz9SpHcY6WAKmdGH1xZhkldKb6+omQI6+iKxBcmSng63oEOK7f6RipIu1zRlvZ5K4yKujTnhaVQ7lTh8MlCfoESMVJ7m41KMuVh1Anb34VjEd4eMU5LA8553rcGJjeXZ2+bgLuuMe9pwl2Pao7fU7o0vnfYtys8ELJg3zMDeKxy3LosHjK8tHt/sujv0OXquCR3tC9AayfFCfNw7txOS/d5aoe3Y9LjSfDLAbchMI+QIuvkHd37aeJSZo4XIg1Gk87HHqdQrWZtnZbFLEGNVqlBAFNzCPjxDRTtD9YYYS0cMTFsg0tb0oaoaJJJitlvXN+zcg/4TGY29H97OBE9BHnSGc+3Myjk/nTT3gJeyeoTYiqxOZp+qkLbK1pIYATdkUzYHbIenJAnTBc5AnnN+nP2EX6oa9hNGdnFt7vLQl99xyhUNwh+muXuXyyeqY3ZOUiF7Ht020ElFXLZHwH/ZyWe6jXwXAQqyyK+LoWEgkSHYatOKraOp4uPUKK6O1diVCxiiNeIzwbp+ywmzto/T08KGwDXfled0daeCZGZy10VOQmFRnVZPB+AiknjDmw3SSmBy7mAo0yINBaU1iJtoCv4DUbzuFeORELVK26fu4JiETAbUuH+i+Ge4H7VPFuXhoHOu7h9RbClwLrFRGZXYlMeMUFl6CrKXxW+2e/QaVZfp9vZHHWY8BdiUoLI4lQNSV8PP0Zdbve40O5xYoIYL68aaPtX6Wzp8oVs8FFXUvVaVtxGIl+O7JQH926M1EtWknJTz2nSj+ppPpoZYkboZmIXIhJgVImbHjDoio7XG3S/KYrQ="}]},BR=document.body.className,$=i=>document.getElementById(i);
+const st=s=>({g(k){try{return s().getItem(k)}catch(e){return null}},s(k,v){try{s().setItem(k,v)}catch(e){}},d(k){try{s().removeItem(k)}catch(e){}}}),ls=st(()=>localStorage),ss=st(()=>sessionStorage);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang=ls.g("hub:lang")==="es"?"es":"en",W,L,D=null,tab="r",R=null,sel=new Set(),fixing=null,busy=false,note=null;
+const T={
+en:{home:"Team tools",o:"Español",h:"Maintenance",tr:"Report a problem",to:"Open problems",tc:"Cleaning",what:"What’s the problem with?",other:"Something else",bld:"The building",hv:"Heat and A/C",kit:"Kitchen equipment",ch:"Change",
+ others:{plumb:"Plumbing or drains",power:"Lights or power",door:"Doors or building",tech:"Toast, screens or internet",else:"Something else"},
+ bad:"Can’t use it",works:"Still works",how:"Can you still use it?",desc:"What’s wrong?",dp:"What it’s doing, any noise, leak or error code, and when it started",ph:"Photos (optional)",add:"Add a photo",name:"Your name",send:"Send report",
+ already:"Already reported",alr2:"Only send another if something changed.",danger:"Gas smell, smoke or sparks? Get everyone out and call 911 first.",
+ sending:"Sending. Keep this page open…",sent:"Sent. Simon and Angelica have been emailed.",saved:"Saved.",nof:"Not confirmed yet. Check your connection, then try again. Nothing will be sent twice.",again:"Try again",
+ none:"Nothing is broken right now.",fixed:"Recently fixed",down:"Can’t use it",by:"Reported by {w}, {d}",fb:"Fixed by {w}, {d}",ph1:"{n} photo(s) with the owners",mark:"Mark fixed",who:"Who fixed it?",cost:"Cost (owners only)",fn:"What was done?",save:"Save as fixed",cancel:"Cancel",
+ clh:"Every 3 months",cld:"Tap a name for the steps. Check what you finished, then save.",last:"Last done {d}, {w}",nodate:"No date recorded yet",due:"due {d}",over:"was due {d}",bring:"Bring: ",steps:"Unplug it before touching coils or fan blades.",sv:"Save {n} as done",ser:"Serial {s}",map:"Map #{n}",see:"See the floor plan",
+ load:"Loading…",lf:"Couldn’t load the list. Check your connection.",old:"This browser is too old to open this page. Update it or use Chrome.",ref:"Get the latest from the sheet",sheet:"Open the log sheet",need1:"Say what’s wrong and add your name.",need2:"Pick whether you can still use it.",needn:"Add your name first.",vid:"Video: cleaning condenser and coils",man:"Juicer manual (PDF)"},
+es:{home:"Herramientas del equipo",o:"English",h:"Mantenimiento",tr:"Reportar un problema",to:"Problemas abiertos",tc:"Limpieza",what:"¿Con qué es el problema?",other:"Otra cosa",bld:"El local",hv:"Calefacción y aire",kit:"Equipo de cocina",ch:"Cambiar",
+ others:{plumb:"Plomería o desagües",power:"Luces o electricidad",door:"Puertas o edificio",tech:"Toast, pantallas o internet",else:"Otra cosa"},
+ bad:"No se puede usar",works:"Todavía funciona",how:"¿Todavía se puede usar?",desc:"¿Qué le pasa?",dp:"Qué hace, si hay ruido, fuga o código de error, y cuándo empezó",ph:"Fotos (opcional)",add:"Agregar foto",name:"Tu nombre",send:"Enviar reporte",
+ already:"Ya está reportado",alr2:"Envía otro solo si algo cambió.",danger:"¿Olor a gas, humo o chispas? Saca a todos y llama primero al 911.",
+ sending:"Enviando. Deja esta página abierta…",sent:"Enviado. Simon y Angelica ya recibieron un correo.",saved:"Guardado.",nof:"Todavía no está confirmado. Revisa tu conexión e intenta otra vez. Nada se enviará dos veces.",again:"Intentar otra vez",
+ none:"No hay nada descompuesto ahora.",fixed:"Arreglado hace poco",down:"No se puede usar",by:"Reportado por {w}, {d}",fb:"Arreglado por {w}, {d}",ph1:"{n} foto(s) con los dueños",mark:"Marcar arreglado",who:"¿Quién lo arregló?",cost:"Costo (solo dueños)",fn:"¿Qué se hizo?",save:"Guardar como arreglado",cancel:"Cancelar",
+ clh:"Cada 3 meses",cld:"Toca un nombre para ver los pasos. Marca lo que terminaste y guarda.",last:"Última vez {d}, {w}",nodate:"Todavía sin fecha",due:"toca {d}",over:"tocaba {d}",bring:"Lleva: ",steps:"Desconéctalo antes de tocar serpentines o aspas.",sv:"Guardar {n} como hecho",ser:"Serie {s}",map:"Mapa #{n}",see:"Ver el plano",
+ load:"Cargando…",lf:"No se pudo cargar la lista. Revisa tu conexión.",old:"Este navegador es muy viejo para abrir esta página. Actualízalo o usa Chrome.",ref:"Traer lo último de la hoja",sheet:"Abrir la hoja",need1:"Escribe qué le pasa y tu nombre.",need2:"Elige si todavía se puede usar.",needn:"Primero escribe tu nombre.",vid:"Video: limpiar condensador y serpentines (en inglés)",man:"Manual del extractor (PDF, en inglés)"}};
+const F={en:["Clean the door gaskets","Clean the condenser","Clean the evaporator coils","Clean the fan blades","Replace the wool filter"],es:["Limpia los empaques de la puerta","Limpia el condensador","Limpia los serpentines del evaporador","Limpia las aspas del ventilador","Cambia el filtro de lana"]};
+const ice={en:"Defrost it and take out the ice",es:"Descongélalo y saca el hielo"},fb={en:"filter, brush, coil cleaner if it’s dirty",es:"filtro, cepillo, limpiador de serpentines si está sucio"};
+const C={fridge:l=>[F[l],fb[l],"v"],freezer:l=>[[...F[l],ice[l]],fb[l],"v"],chest:l=>[[ice[l]],"",""],
+ merch:l=>[[...F[l],...(l==="es"?["Saca todo y limpia las repisas","Limpia abajo, arriba y atrás"]:["Take everything out and clean the shelves","Clean under it, on top and behind"])],fb[l],"v"],
+ ice:l=>[[...(l==="es"?["Saca el hielo y ponlo en una hielera"]:["Take the ice out and put it in a cooler"]),...F[l],...(l==="es"?["Corre el ciclo de limpieza con el limpiador de máquina de hielo","Limpia y desinfecta por dentro"]:["Run the cleaning cycle with ice machine cleaner","Clean and sanitize the inside"])],l==="es"?"filtro, cepillo, Quick San, limpiador de máquina de hielo, manguera o aspiradora, desarmador, hielera":"filter, brush, Quick San, ice machine cleaner, tube or vacuum, screwdriver, cooler for the ice","v"],
+ hood:l=>[l==="es"?["Cambia los filtros","Limpia y desengrasa por dentro, junto a los sopladores"]:["Replace the filters","Clean and degrease the inside, by the blowers"],l==="es"?"desengrasante y fibras":"degreaser spray and scrubbies",""],
+ juicer:l=>[[l==="es"?"Sigue la guía de mantenimiento del manual":"Follow the maintenance guide in the manual"],"","j"],
+ hvac:l=>[[l==="es"?"Lo hace la compañía de aire y calefacción. Márcalo cuando hayan venido.":"The heat and A/C company does this. Check it off once they’ve been."],"",""]};
+const t=(k,o)=>{let s=T[lang][k];for(const x in o||{})s=s.replace("{"+x+"}",()=>o[x]);return s},u8=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const day=(s,y)=>{const d=new Date(s.length>10?s.replace(" ","T"):s+"T12:00");return isNaN(d)?s:d.toLocaleDateString(lang==="es"?"es-US":"en-US",{month:"short",day:"numeric",...(y||d.getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{})})};
+const nm=e=>lang==="es"&&e.es?e.es:e.n,eqn=(k,n)=>{const e=D.eq.find(x=>x.k===k);return e?nm(e):T[lang].others[k]||n};
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function feed(){const c="ABCD"["brentwood maplewood kirkwood motortown".split(" ").indexOf(L.id)];
+ const r=await fetch(W.feed+"/gviz/tq?tqx=out:json&headers=0&range="+c+"2:"+c+"11&_="+Date.now(),{cache:"no-store"}),x=await r.text(),j=JSON.parse(x.slice(x.indexOf("{"),x.lastIndexOf("}")+1));
+ const v=j.table.rows.map(q=>q.c[0]&&q.c[0].v||"").filter(Boolean).map(s=>s.slice(1)),k=await crypto.subtle.importKey("raw",u8(L.key),"AES-GCM",false,["decrypt"]);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(v[0])},k,u8(v.slice(1).join("")))))}
+function say(m,c,retry){note=m?{m,c,retry}:null;$("msg").hidden=!m;$("msg").className=c||"";$("msg").innerHTML=m?esc(m)+(retry?` <button class="txt" id="rt">${t("again")}</button>`:""):"";if(m)$("msg").scrollIntoView({block:"nearest"})}
+/* A send only counts once the shared list shows it back. */
+async function post(o,done){if(busy)return;busy=true;const at=D.at,loc=L.id;say(t("sending"));lock();o={...o,loc,tok:L.tok};let ok=false;
+ try{await fetch(W.hook,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(o)});
+  for(let i=0;i<30&&!ok;i++){await new Promise(r=>setTimeout(r,3000));try{const d=await feed();if(o.act==="refresh"?d.at!==at:d.ids.includes(o.id)){D=d;ok=true}}catch(e){}}}catch(e){}
+ busy=false;if(ok){done();draw()}else{say(t("nof"),"bad",()=>post(o,done));lock()}}
+function lock(){for(const b of document.querySelectorAll(".go"))b.disabled=busy}
+const openFor=k=>D.open.filter(p=>p.k===k);
+function pick(){const b=(k,n,m)=>`<button data-k="${esc(k)}">${m?`<span class="n">${esc(m)}</span>`:""}<span>${esc(n)}</span></button>`,g=h=>D.eq.filter(e=>!!e.h===h).map(e=>b(e.k,nm(e),e.m)).join("");
+ return `<p class="m" style="margin:0 0 14px"><b>${t("danger")}</b></p><h2>${t("what")}</h2><h3 style="font-size:18px;margin:14px 0 8px">${t("bld")}</h3><div class="pick">${Object.entries(T[lang].others).map(([k,n])=>b(k,n)).join("")}</div><h3 style="font-size:18px;margin:22px 0 8px">${t("kit")}</h3><div class="pick">${g(false)}</div><h3 style="font-size:18px;margin:22px 0 8px">${t("hv")}</h3><div class="pick">${g(true)}</div>`}
+function form(){const e=D.eq.find(x=>x.k===R.k),op=e?openFor(R.k):[];
+ return `<div class="sel">${e&&e.m?`<span class="n">${esc(e.m)}</span>`:""}<span>${esc(eqn(R.k))}</span><button class="txt" id="chg">${t("ch")}</button></div>`+op.map(p=>`<div class="warn"><b>${t("already")}</b> (${esc(day(p.at))}): ${esc(p.t)}<br>${t("alr2")}</div>`).join("")+
+ `<label class="f">${t("how")}</label><div class="two"><button class="b" data-bad="1" aria-pressed="${R.bad===true}">${t("bad")}</button><button data-bad="0" aria-pressed="${R.bad===false}">${t("works")}</button></div>
+ <label class="f" for="tx">${t("desc")}</label><textarea id="tx" maxlength="1500" placeholder="${esc(t("dp"))}">${esc(R.text)}</textarea>
+ <label class="f">${t("ph")}</label><div class="ph">${R.photos.map((p,i)=>`<span><img src="${p}" alt=""><button data-rm="${i}" aria-label="×">×</button></span>`).join("")}${R.photos.length<3?`<label class="add">${t("add")}<input type="file" id="fl" accept="image/*" multiple hidden></label>`:""}</div>
+ <label class="f" for="who">${t("name")}</label><input type="text" id="who" maxlength="60" autocomplete="name" value="${esc(R.who)}"><button class="go" id="snd">${t("send")}</button>`}
+function probs(){const c=(p,fx)=>`<article class="card"><h3>${esc(eqn(p.k,p.n))}</h3><p class="${fx?"okk":p.bad?"down":"m"}">${fx?t("fb",{w:p.fby,d:day(p.fat)}):p.bad?t("down"):t("works")}</p><p>${esc(p.t)}</p>${fx&&p.fn?`<p>${esc(p.fn)}</p>`:""}<p class="m">${esc(t("by",{w:p.by,d:day(p.at)}))}${p.ph?". "+t("ph1",{n:p.ph}):""}</p>`+(W.me&&!fx?fixing===p.id?`<div class="fix"><label class="f" for="fw">${t("who")}</label><input type="text" id="fw" maxlength="80"><label class="f" for="fc">${t("cost")}</label><input type="text" id="fc" inputmode="decimal" maxlength="20" placeholder="$"><label class="f" for="fn">${t("fn")}</label><input type="text" id="fn" maxlength="500"><button class="go" data-fs="${p.id}">${t("save")}</button><button class="txt" data-fx="">${t("cancel")}</button></div>`:`<button class="txt" data-fx="${p.id}">${t("mark")}</button>`:"")+`</article>`;
+ const o=[...D.open].sort((a,b)=>b.bad-a.bad||(a.at<b.at?1:-1));return (o.length?o.map(p=>c(p)).join(""):`<p style="font-size:20px;font-weight:700">${t("none")}</p>`)+(D.fixed.length?`<h2>${t("fixed")}</h2>`+[...D.fixed].reverse().map(p=>c(p,1)).join(""):"")+(W.me?`<p style="margin-top:30px"><button class="txt" id="rf">${t("ref")}</button><br><a class="txt" href="${W.sheet}" target="_blank" rel="noopener">${t("sheet")}</a></p>`:"")}
+function due(e){if(!e.last)return {s:0,x:t("nodate")};const d=new Date(e.last+"T12:00");d.setDate(d.getDate()+(e.d||91));const over=d<new Date(),ds=day(d.toLocaleDateString("en-CA"));return {s:+d,over,x:t("last",{d:day(e.last),w:e.lby||"?"})+"; "+t(over?"over":"due",{d:ds})}}
+function clean(){const r=e=>{const [s,b,v]=(C[e.c]||(()=>[[],"",""]))(lang),d=due(e);
+ return `<div class="row"><input type="checkbox" data-c="${esc(e.k)}" ${sel.has(e.k)?"checked":""} aria-label="${esc(nm(e))}"><details><summary><b>${esc(nm(e))}</b><span class="${d.over?"down":""}">${esc(d.x)}</span></summary><ul>${s.map(x=>`<li>${x}</li>`).join("")}</ul>${v==="v"?`<p>${t("steps")} <a href="https://youtu.be/vLCekGZr0lc" target="_blank" rel="noopener">${t("vid")}</a></p>`:v==="j"?`<p><a href="https://goodnature.cdn.prismic.io/goodnature/f1c8898d-ca14-41a6-b3dc-125e3e7b9aff_GN-X-1-Manual-V5-2-R10.pdf" target="_blank" rel="noopener">${t("man")}</a></p>`:""}${b?`<p>${t("bring")}${b}</p>`:""}<p>${[e.mm,e.sn&&t("ser",{s:e.sn}),e.m&&t("map",{n:e.m})].filter(Boolean).map(esc).join(", ")}${e.m?` <a href="../stations/#${BR==="mt"?"floor-plan":L.id}">${t("see")}</a>`:""}</p></details></div>`};
+ const q=D.eq.filter(e=>e.c).map(e=>[e,due(e).s]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+ return `<h2>${t("clh")}</h2><p class="m" style="margin:0 0 12px">${t("cld")}</p>`+q.filter(e=>!e.h).map(r).join("")+`<h2>${t("hv")}</h2>`+q.filter(e=>e.h).map(r).join("")}
+function foot(){$("foot").hidden=!(tab==="c"&&sel.size&&D);$("cs").textContent=t("sv",{n:sel.size});$("cw").placeholder=t("name");$("cw").setAttribute("aria-label",t("name"));if(!$("cw").value)$("cw").value=W&&W.me||ls.g("mnt:who")||""}
+function draw(){document.documentElement.lang=lang;document.title=t("h");$("home").textContent=t("home");$("lang").textContent=t("o");$("h").textContent=t("h");if(!W)return;
+ $("where").textContent=L.name;$("locs").hidden=W.locs.length<2;$("locs").innerHTML=W.locs.map(l=>`<button data-l="${l.id}" aria-pressed="${l===L}">${l.short}</button>`).join("");$("app").hidden=!D;if(!D){foot();return}
+ $("tabs").innerHTML=[["r","tr"],["o","to"],["c","tc"]].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${t(n)}${k==="o"&&D.open.length?" ("+D.open.length+")":""}</button>`).join("");
+ $("sec").innerHTML=tab==="r"?(R?form():pick()):tab==="o"?probs():clean();foot();lock()}
+async function load(){D=null;say(t("load"));draw();const l=L;try{const d=await feed();if(l!==L)return;D=d;say("")}catch(e){if(l===L)say(t("lf"),"bad",load)}draw()}
+const keep=()=>{if(R&&$("tx")){R.text=$("tx").value;R.who=$("who").value}};
+const shrink=f=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.7))};im.onerror=()=>res("");im.src=u});
+document.addEventListener("click",e=>{const q=s=>e.target.closest(s);let b;
+ if(q("#rt")){const r=note&&note.retry;if(r)r();return}
+ if(q("#lang")){keep();lang=lang==="en"?"es":"en";ls.s("hub:lang",lang);if(!busy)say("");draw();return}
+ if(busy||!W)return;
+ if(b=q("[data-l]")){if(b.dataset.l===L.id)return;L=W.locs.find(l=>l.id===b.dataset.l);ls.s("mnt:loc",L.id);R=null;sel.clear();fixing=null;load();return}
+ if(b=q("[data-t]")){keep();tab=b.dataset.t;fixing=null;if(!(note&&note.retry))say("");draw();scrollTo(0,0);return}
+ if(b=q("[data-k]")){R={k:b.dataset.k,bad:null,text:"",photos:[],who:W.me||ls.g("mnt:who")||"",id:newId()};say("");draw();scrollTo(0,0);return}
+ if(q("#chg")){R=null;draw();return}
+ if(b=q("[data-bad]")){keep();R.bad=b.dataset.bad==="1";draw();return}
+ if(b=q("[data-rm]")){keep();R.photos.splice(+b.dataset.rm,1);draw();return}
+ if(q("#snd")){keep();if(R.bad===null)return say(t("need2"),"bad");if(!R.text.trim()||!R.who.trim())return say(t("need1"),"bad");if(!W.me)ls.s("mnt:who",R.who.trim());
+  const eq=D.eq.find(x=>x.k===R.k);post({act:"report",id:R.id,k:R.k,name:eq?eq.n:T.en.others[R.k],bad:R.bad,text:R.text.trim(),who:R.who.trim(),photos:R.photos},()=>{R=null;tab="o";say(t("sent"),"good")});return}
+ if((b=q("[data-fx]"))){fixing=b.dataset.fx||null;draw();return}
+ if(b=q("[data-fs]")){const o={act:"fix",id:newId(),pid:b.dataset.fs,by:$("fw").value,cost:$("fc").value,note:$("fn").value,who:W.me};post(o,()=>{fixing=null;say(t("saved"),"good")});return}
+ if(q("#rf")){post({act:"refresh"},()=>say(t("saved"),"good"));return}
+ if(q("#cs")){const w=$("cw").value.trim();if(!w)return say(t("needn"),"bad");if(!W.me)ls.s("mnt:who",w);post({act:"clean",id:newId(),keys:[...sel],who:w},()=>{sel.clear();say(t("saved"),"good")});return}});
+document.addEventListener("change",async e=>{if(e.target.dataset&&e.target.dataset.c){e.target.checked?sel.add(e.target.dataset.c):sel.delete(e.target.dataset.c);foot()}
+ if(e.target.id==="fl"){keep();for(const f of [...e.target.files].slice(0,3-R.photos.length)){const p=await shrink(f);if(p)R.photos.push(p)}keep();draw()}});
+draw();
+(async()=>{const p=ss.g("hub:pin")||ls.g("hub:pin");if(!p){location.replace("../");return}say(t("load"));const S=self.crypto&&crypto.subtle;if(!S){say(t("old"),"bad");return}
+ const base=await S.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]),k=await S.deriveKey({name:"PBKDF2",salt:u8(ENC.salt),iterations:ENC.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+ for(const o of ENC.k)try{W=JSON.parse(new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:u8(o.iv)},k,u8(o.ct))));break}catch(e){}
+ if(!W){location.replace("../");return}
+ L=W.locs.find(l=>l.id===(ls.g("mnt:loc")||ls.g("hub:rk")))||W.locs[0];load()})();
+</script></body></html>
