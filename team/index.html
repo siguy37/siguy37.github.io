@@ -59,7 +59,7 @@ h1,h2,h3{margin:0;font-weight:850;font-stretch:112%;line-height:1.05;letter-spac
 .t.big b{font-size:clamp(21px,3.4vw,32px)}.t.big svg{width:clamp(60px,9vw,92px);height:auto}
 .t:hover b{text-decoration:underline;text-underline-offset:4px}
 .t:focus-visible{z-index:1}
-@media(min-width:820px){.tiles{grid-template-columns:repeat(12,1fr)}.t{grid-column:span 3;min-height:180px;padding:18px}.t.big{grid-column:span 6;min-height:220px}.t.w6{grid-column:span 6}}
+@media(min-width:820px){.tiles{grid-template-columns:repeat(12,1fr)}.t{grid-column:span 3;min-height:180px;padding:18px}.t.big{grid-column:span 6;min-height:220px}.t.w6{grid-column:span 6}.t.w12{grid-column:1/-1}}.t.w12{grid-column:1/-1}
 
 .own{border-top:3px solid var(--ink);padding-top:26px;margin-bottom:60px}
 .own>h2{font-size:clamp(25px,4.4vw,36px)}
@@ -97,6 +97,7 @@ en:{lh:"Enter your PIN",lp:"Use your store PIN.",go:"Open",del:"Delete",bad:"Tha
 es:{lh:"Escribe tu PIN",lp:"Usa el PIN de tu tienda.",go:"Abrir",del:"Borrar",bad:"Ese PIN no funcionó. Intenta otra vez.",busy:"Revisando…",old:"Este navegador es muy viejo para abrir las herramientas. Actualízalo o usa Chrome.",other:"English",out:"Cerrar sesión",hi:"¿Qué necesitas?",hiO:"Hola, {n}",hp:"Entraste con {s}. Sus herramientas se abren sin pedir el PIN otra vez.",hpO:"Elige primero una tienda y sus herramientas se abren con ella.",ask:"Algunas piden el PIN de esa tienda al abrirlas.",own:"Solo dueños",pick:"Tienda Revel",map:"Mapa de la empresa",mapd:"Quiénes somos, cada asistente de IA y cómo pasa el trabajo entre ellos (en inglés)",cst:"Costos del menú",cstd:"Costo de comida de cada platillo y el efecto de un cambio de precio (en inglés)",cus:"Herramientas para clientes",cusd:"Pública, sin PIN",ow:"Herramientas de dueños",owd:"Costos, mapa de la empresa, pedidos y dinero",tm:"Herramientas del equipo",tmd:"Todo lo que usa el personal",oth:"Ir a las herramientas de dueños de Motor Town"}};
 const t=k=>T[lang][k];
 const I={
+pack:'<path d="M12 20h40l-4 36H16zM9 11h46v9H9zM22 32h20v12H22z"/>',
 sun:'<path d="M8 46h48M18 46a14 14 0 0 1 28 0M32 24v-8M14 31l-6-5M50 31l6-5"/>',
 moon:'<path d="M46 39A20 20 0 1 1 27 13a16 16 0 0 0 19 26zM44 14v8M40 18h8"/>',
 box:'<path d="M8 22 32 10l24 12v24L32 58 8 46zM8 22l24 12 24-12M32 34v24M20 16l24 12"/>',
@@ -114,7 +115,8 @@ const TOOLS={
 rk:[["big","blue","sun",L("Opening checklist","Lista de apertura"),L("Do it before the doors open","Hazla antes de abrir"),s=>"revel-recipes/checklists/?list=open"+(s?"&s="+s:"")],
  ["big","dark","moon",L("Closing checklist","Lista de cierre"),L("Finish it before you clock out","Termínala antes de marcar salida"),s=>"revel-recipes/checklists/?list=close"+(s?"&s="+s:"")],
  ["w6","lime","box",L("Inventory","Inventario"),L("Count, order, check in deliveries","Cuenta, pide y recibe entregas"),"revel-inventory/"],
- ["w6","pink","book",L("Recipes","Recetas"),L("Scale any batch, step by step","Ajusta cualquier cantidad, paso a paso"),"revel-recipes/"]],
+ ["w6","pink","book",L("Recipes","Recetas"),L("Scale any batch, step by step","Ajusta cualquier cantidad, paso a paso"),"revel-recipes/"],
+ ["w6 w12","org","pack",L("Meal prep guide","Guía de meal prep"),L("What goes in each size, how to pack it and where the label goes","Qué lleva cada tamaño, cómo empacarlo y dónde va la etiqueta"),"revel-recipes/meal-prep/"]],
 mt:[["big","gold","sun",L("Opening checklist","Lista de apertura"),L("Do it before the doors open","Hazla antes de abrir"),"motor-town-recipes/checklists/?list=open&s=motortown"],
  ["big","dark","moon",L("Closing checklist","Lista de cierre"),L("Finish it before you clock out","Termínala antes de marcar salida"),"motor-town-recipes/checklists/?list=close&s=motortown"],
  ["w6","red","box",L("Inventory","Inventario"),L("Count, order, check in deliveries","Cuenta, pide y recibe entregas"),"motor-town-inventory/"],
